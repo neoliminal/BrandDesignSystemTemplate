@@ -3,77 +3,48 @@
   ╔═══════════════════════════════════════════════════════════════════╗
   ║  BRAND DESIGN SYSTEM TEMPLATE — AI Editing Guide                 ║
   ╠═══════════════════════════════════════════════════════════════════╣
-  ║                                                                   ║
-  ║  Intended workflow:                                               ║
-  ║    1. An AI fills in this file based on a brand description.      ║
-  ║    2. The user opens it in a browser, reviews, and iterates.      ║
-  ║                                                                   ║
-  ║  STEP 1 — SET BRAND TOKENS  (do this first)                       ║
-  ║    Find the BRAND TOKENS block inside <style> below.              ║
-  ║    Update the CSS custom properties for colors, typefaces,        ║
-  ║    spacing, and motion. These drive all the live previews:        ║
-  ║      · Color swatches render from the color vars                  ║
-  ║      · Typography demo uses the font and size vars                ║
-  ║      · Spacing bars scale to the spacing vars                     ║
-  ║      · Motion demo speeds come from the duration vars             ║
-  ║    When you change a color var, also update the matching          ║
-  ║    <code> label in the color swatch so the label stays current.   ║
-  ║                                                                   ║
-  ║  STEP 2 — FILL IN CONTENT                                         ║
-  ║    Replace all placeholder text throughout the document.          ║
-  ║    Common patterns to search for:                                 ║
-  ║      · "Replace with"    · "YYYY-MM-DD"                           ║
-  ║      · "Example:"        · "Principle 1:"                         ║
-  ║    Leave all HTML structure, class names, and id attributes       ║
-  ║    unchanged. Only edit text inside elements.                     ║
-  ║                                                                   ║
-  ║  STEP 3 — APPLY VISUAL STYLE  (optional, separate pass)           ║
-  ║    The default CSS uses plain browser appearance by design.       ║
-  ║    To make the document look like the brand, replace the CSS      ║
-  ║    below the BRAND TOKENS block with brand CSS that consumes      ║
-  ║    the token variables defined in Step 1.                         ║
-  ║                                                                   ║
-  ║  BROWSER FEATURES                                                 ║
-  ║    · Click any field to edit it directly in the browser           ║
-  ║    · Typing a color value in a swatch updates its preview live    ║
-  ║    · Toolbar: Download (editable), Download (read-only), Print    ║
+  ║  STEP 1 — SET BRAND TOKENS  (find "BRAND TOKENS" in <style>)     ║
+  ║  STEP 2 — FILL IN CONTENT   (replace all "Replace with" text)    ║
+  ║  STEP 3 — APPLY VISUAL STYLE (replace CSS below BRAND TOKENS)    ║
   ╚═══════════════════════════════════════════════════════════════════╝
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A browser-editable Brand Design System template optimized for AI-assisted filling. Covers visual identity, color, typography, components, and governance.">
-  <title>Brand Design System Template</title>
+  <meta name="description" content="Machinations Brand Design System — visual identity, components, and governance for a game of beautiful betrayal.">
+  <title>Machinations — Brand Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
 
     /* ════════════════════════════════════════════════════════════════
        BRAND TOKENS  ·  Edit this block to set the brand
-       All live previews in this document read from these variables.
        ════════════════════════════════════════════════════════════════ */
     :root {
-      /* Colors */
-      --color-primary:        #000000; /* main actions, active nav */
-      --color-secondary:      #666666; /* supporting elements */
-      --color-accent:         #0055cc; /* links, CTAs, interactive highlights */
-      --color-background:     #ffffff; /* page and surface backgrounds */
-      --color-surface-raised: #f5f5f5; /* elevated cards, modals, dropdowns */
-      --color-text:           #000000; /* default body text */
-      --color-text-muted:     #666666; /* captions, secondary labels, placeholders */
-      --color-success:        #1a7f37; /* positive feedback, completion states */
-      --color-warning:        #cc8800; /* caution, advisory states */
-      --color-error:          #cc0000; /* errors, destructive action warnings */
+      /* Colors — drawn from a Frieren-style summer afternoon */
+      --color-primary:        #2DA8DC; /* Frieren sky blue */
+      --color-secondary:      #5BBF1A; /* vivid meadow green */
+      --color-accent:         #F0C030; /* warm sunlit gold */
+      --color-background:     #EFF7FD; /* soft sky white */
+      --color-surface-raised: #DDEEF8; /* cloud blue for cards */
+      --color-text:           #1A2030; /* deep night sky */
+      --color-text-muted:     #4A6275; /* storm grey */
+      --color-success:        #3AAA48; /* deep forest */
+      --color-warning:        #E09A18; /* harvest amber */
+      --color-error:          #C82828; /* betrayal red */
 
       /* Typefaces */
-      --font-heading: system-ui, sans-serif;
-      --font-body:    system-ui, sans-serif;
-      --font-mono:    ui-monospace, monospace;
+      --font-heading: 'Cinzel', 'Times New Roman', serif;
+      --font-body:    'Nunito', 'Segoe UI', sans-serif;
+      --font-mono:    'Courier New', monospace;
 
-      /* Type scale — px values for unambiguous sizing */
-      --font-size-display: 40px;
-      --font-size-h1:      32px;
-      --font-size-h2:      24px;
-      --font-size-h3:      19px;
+      /* Type scale */
+      --font-size-display: 48px;
+      --font-size-h1:      36px;
+      --font-size-h2:      28px;
+      --font-size-h3:      22px;
       --font-size-body:    16px;
       --font-size-small:   14px;
       --font-size-caption: 12px;
@@ -82,14 +53,14 @@
       --space-2xs:  4px;
       --space-xs:   8px;
       --space-sm:  12px;
-      --space-md:  16px;
-      --space-lg:  24px;
-      --space-xl:  40px;
-      --space-2xl: 64px;
+      --space-md:  20px;
+      --space-lg:  32px;
+      --space-xl:  48px;
+      --space-2xl: 80px;
 
       /* Motion */
-      --duration-fast:    100ms;
-      --duration-default: 250ms;
+      --duration-fast:    120ms;
+      --duration-default: 280ms;
       --duration-slow:    500ms;
       --ease-default: ease-in-out;
       --ease-enter:   ease-out;
@@ -97,133 +68,137 @@
       --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
 
       /* Elevation */
-      --shadow-raised:  0 1px 3px rgba(0,0,0,0.12);
-      --shadow-overlay: 0 4px 16px rgba(0,0,0,0.18);
+      --shadow-raised:  0 2px 8px rgba(45, 168, 220, 0.12);
+      --shadow-overlay: 0 8px 32px rgba(45, 168, 220, 0.20);
     }
     /* ════════════════════════════════════════════════════════════════
        END BRAND TOKENS
        ════════════════════════════════════════════════════════════════ */
 
 
-    /*
-      TEMPLATE STRUCTURE CSS
-      ──────────────────────
-      This section uses plain browser appearance intentionally.
-      Replace it with brand CSS in Step 3 of the AI Editing Guide.
-    */
-
+    /* ── Reset ── */
     *, *::before, *::after { box-sizing: border-box; }
-
     html { color-scheme: light; }
 
+
+    /* ── Machinations Visual Style ──────────────────────────────────
+       Step 3 brand CSS. Consumes the token variables above.
+       ─────────────────────────────────────────────────────────────── */
+
     body {
-      margin: 1em;
-      font: revert;
-      color: revert;
-      background: revert;
+      margin: 0;
+      padding: 0 1.25rem 3rem;
+      font-family: var(--font-body);
+      font-size: var(--font-size-body);
+      line-height: 1.65;
+      color: var(--color-text);
+      background-color: var(--color-background);
     }
 
-    main { max-width: 1100px; }
+    main { max-width: 1100px; margin: 0 auto; }
 
-    nav ul { padding-left: 1.5em; }
+    /* Headings */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      color: var(--color-text);
+    }
 
+    h3 { font-size: var(--font-size-h3); margin-top: 1.25em; }
+    h4 { font-size: var(--font-size-body); color: var(--color-text-muted); margin-top: 1em; }
+
+    /* Inline elements */
+    a { color: var(--color-primary); text-decoration: underline; }
+    a:hover { color: var(--color-secondary); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: rgba(45, 168, 220, 0.08);
+      padding: 0.1em 0.35em;
+      border-radius: 3px;
+    }
+
+    /* Sections */
     section {
-      margin-top: 2em;
-      padding-top: 1em;
-      border-top: 1px solid ButtonBorder;
-      scroll-margin-top: 3.5em; /* offset for sticky toolbar */
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid rgba(91, 191, 26, 0.3);
+      scroll-margin-top: 3.5em;
     }
 
-    fieldset { margin-bottom: 1em; }
+    section h2 {
+      font-size: var(--font-size-h2);
+      color: var(--color-primary);
+      margin-bottom: 0.75em;
+    }
 
+    fieldset {
+      border: 1px solid rgba(45, 168, 220, 0.25);
+      border-radius: 6px;
+      margin-bottom: 1em;
+      padding: 1em;
+    }
+
+    legend { font-family: var(--font-heading); font-size: var(--font-size-small); letter-spacing: 0.05em; }
+
+    /* Tables */
     table {
       border-collapse: collapse;
       width: 100%;
       margin: 1em 0;
+      background: white;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: var(--shadow-raised);
     }
 
-    th, td {
-      border: 1px solid ButtonBorder;
-      padding: 0.5em;
-      vertical-align: top;
+    th {
+      background: var(--color-surface-raised);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: var(--font-size-small);
+      letter-spacing: 0.06em;
+      padding: 0.6em 0.75em;
       text-align: left;
+      border-bottom: 2px solid rgba(45, 168, 220, 0.2);
     }
 
-    .editable { outline: 1px dotted transparent; }
-    .editable:focus {
-      outline: 2px dotted Highlight;
-      outline-offset: 2px;
+    td {
+      padding: 0.5em 0.75em;
+      border-bottom: 1px solid rgba(45, 168, 220, 0.12);
+      vertical-align: top;
     }
 
-    .note {
-      border: 1px solid ButtonBorder;
-      padding: 1em;
-      margin: 1em 0;
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: rgba(239, 247, 253, 0.6); }
+
+    caption {
+      font-size: var(--font-size-caption);
+      color: var(--color-text-muted);
+      text-align: left;
+      padding: 0.5em 0;
+      font-style: italic;
     }
 
-    /* ── Color swatches ── */
-    .swatch-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1em;
-      padding-left: 0;
-      list-style: none;
-    }
-
-    .swatch {
-      border: 1px solid ButtonBorder;
-      padding: 1em;
-      min-width: 180px;
-    }
-
-    .swatch-box {
-      width: 100%;
-      height: 4em;
-      border: 1px solid ButtonBorder;
-      margin-bottom: 0.5em;
-      background: Canvas; /* overridden by .swatch-color-* classes below */
-    }
-
-    /* Each swatch box reads its color from the brand token. When an AI
-       updates a color in the BRAND TOKENS block, the swatch updates
-       automatically. Browser editing sets an inline style that overrides. */
-    .swatch-color-primary        { background: var(--color-primary); }
-    .swatch-color-secondary      { background: var(--color-secondary); }
-    .swatch-color-accent         { background: var(--color-accent); }
-    .swatch-color-background     { background: var(--color-background); }
-    .swatch-color-success        { background: var(--color-success); }
-    .swatch-color-warning        { background: var(--color-warning); }
-    .swatch-color-error          { background: var(--color-error); }
-
-    /* ── Layout helpers ── */
+    /* Cards and component examples */
     .component-example {
-      border: 1px solid ButtonBorder;
-      padding: 1em;
+      background: white;
+      border: 1px solid rgba(45, 168, 220, 0.18);
+      border-radius: 8px;
+      padding: 1.25em;
       margin: 1em 0;
-    }
-
-    .component-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1em;
-      align-items: center;
-      margin: 1em 0;
-    }
-
-    .placeholder-logo {
-      display: inline-block;
-      border: 1px solid ButtonBorder;
-      padding: 1em 2em;
-      font: revert;
-      background: Canvas;
-      color: CanvasText;
+      box-shadow: var(--shadow-raised);
     }
 
     .fake-card {
-      border: 1px solid ButtonBorder;
-      padding: 1em;
+      background: white;
+      border: 1px solid rgba(45, 168, 220, 0.18);
+      border-radius: 8px;
+      padding: 1.25em;
       max-width: 360px;
-      background: Canvas;
+      box-shadow: var(--shadow-raised);
     }
 
     .grid-two {
@@ -232,85 +207,174 @@
       gap: 1em;
     }
 
-    /* ── Toolbar ── */
+    .component-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75em;
+      align-items: center;
+      margin: 1em 0;
+    }
+
+    /* Note / aside */
+    .note {
+      background: var(--color-surface-raised);
+      border: none;
+      border-left: 4px solid var(--color-primary);
+      border-radius: 0 6px 6px 0;
+      padding: 1em 1.25em;
+      margin: 1em 0;
+    }
+
+    /* Toolbar */
     .toolbar {
       position: sticky;
       top: 0;
-      background: Canvas;
-      border-bottom: 1px solid ButtonBorder;
-      padding: 0.5em 0;
-      margin-bottom: 1em;
+      background: white;
+      border-bottom: 3px solid var(--color-secondary);
+      padding: 0.6em 0;
+      margin-bottom: 1.5em;
       z-index: 10;
       display: flex;
       flex-wrap: wrap;
       gap: 0.5em;
     }
 
-    code, pre { font: revert; }
+    .toolbar button {
+      appearance: none;
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      padding: 0.4em 1em;
+      font-family: var(--font-body);
+      font-size: var(--font-size-small);
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background var(--duration-fast) var(--ease-default);
+    }
 
-    /* ── Typography demo
-       Uses brand token vars — updating BRAND TOKENS updates this preview. ── */
-    .type-sample { margin: 0.25em 0; }
+    .toolbar button:hover { background: #1E8AC0; }
+    .toolbar button:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    header {
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-bottom: 1px solid rgba(91, 191, 26, 0.3);
+      margin-bottom: var(--space-lg);
+    }
+
+    header h1 {
+      font-size: var(--font-size-h1);
+      color: var(--color-primary);
+      margin: 0 0 0.25em;
+    }
+
+    header p { color: var(--color-text-muted); margin: 0.25em 0; }
+
+    /* Nav */
+    nav { margin-bottom: var(--space-lg); }
+    nav h2 { font-size: var(--font-size-h3); color: var(--color-text-muted); margin-bottom: 0.5em; }
+    nav ul { padding-left: 1.5em; margin: 0; }
+    nav li { margin: 0.25em 0; }
+    nav a { color: var(--color-text); font-weight: 500; text-decoration: none; }
+    nav a:hover { color: var(--color-primary); text-decoration: underline; }
+
+    /* Logo placeholder */
+    .placeholder-logo {
+      display: inline-block;
+      border: 2px dashed rgba(45, 168, 220, 0.3);
+      border-radius: 4px;
+      padding: 1em 2em;
+      font-family: var(--font-heading);
+      font-size: var(--font-size-h3);
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      background: var(--color-surface-raised);
+    }
+
+    /* Swatches */
+    .swatch-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1em;
+      padding-left: 0;
+      list-style: none;
+      margin: 1em 0;
+    }
+
+    .swatch {
+      background: white;
+      border: 1px solid rgba(45, 168, 220, 0.18);
+      border-radius: 8px;
+      padding: 1em;
+      min-width: 180px;
+      box-shadow: var(--shadow-raised);
+    }
+
+    .swatch-box {
+      width: 100%;
+      height: 4em;
+      border-radius: 4px;
+      margin-bottom: 0.75em;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .swatch-color-primary        { background: var(--color-primary); }
+    .swatch-color-secondary      { background: var(--color-secondary); }
+    .swatch-color-accent         { background: var(--color-accent); }
+    .swatch-color-background     { background: var(--color-background); }
+    .swatch-color-success        { background: var(--color-success); }
+    .swatch-color-warning        { background: var(--color-warning); }
+    .swatch-color-error          { background: var(--color-error); }
+
+    /* Editable fields */
+    .editable { outline: 1px dotted transparent; border-radius: 2px; }
+    .editable:focus {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+      background: rgba(240, 192, 48, 0.06);
+    }
+
+    /* Typography demo */
+    .type-sample { margin: 0.3em 0; }
     .type-display {
       font-family: var(--font-heading);
       font-size: var(--font-size-display);
-      font-weight: bold;
+      font-weight: 700;
       line-height: 1.1;
+      color: var(--color-primary);
     }
-    .type-h1 {
-      font-family: var(--font-heading);
-      font-size: var(--font-size-h1);
-      font-weight: bold;
-    }
-    .type-h2 {
-      font-family: var(--font-heading);
-      font-size: var(--font-size-h2);
-      font-weight: bold;
-    }
-    .type-h3 {
-      font-family: var(--font-heading);
-      font-size: var(--font-size-h3);
-      font-weight: bold;
-    }
+    .type-h1 { font-family: var(--font-heading); font-size: var(--font-size-h1); font-weight: 700; }
+    .type-h2 { font-family: var(--font-heading); font-size: var(--font-size-h2); font-weight: 600; }
+    .type-h3 { font-family: var(--font-heading); font-size: var(--font-size-h3); font-weight: 600; }
     .type-body    { font-family: var(--font-body); font-size: var(--font-size-body); }
     .type-small   { font-family: var(--font-body); font-size: var(--font-size-small); }
-    .type-caption { font-family: var(--font-body); font-size: var(--font-size-caption); }
+    .type-caption { font-family: var(--font-body); font-size: var(--font-size-caption); color: var(--color-text-muted); }
 
-    /* ── Spacing visual
-       Bar widths read from brand spacing tokens. ── */
-    .spacing-visual {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75em;
-      margin: 1em 0;
-    }
-    .spacing-item {
-      display: flex;
-      align-items: center;
-      gap: 1em;
-    }
-    .spacing-item code { min-width: 10em; }
+    /* Spacing visual */
+    .spacing-visual { display: flex; flex-direction: column; gap: 0.75em; margin: 1em 0; }
+    .spacing-item { display: flex; align-items: center; gap: 1em; }
+    .spacing-item code { min-width: 10em; background: none; padding: 0; }
     .spacing-bar {
       height: 1.5em;
-      background: ButtonBorder;
+      background: var(--color-secondary);
+      border-radius: 3px;
       flex-shrink: 0;
+      opacity: 0.7;
     }
 
-    /* ── Motion demo
-       Transition durations read from brand motion tokens. ── */
-    .motion-demo {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2em;
-      margin: 1em 0;
-      align-items: flex-start;
-    }
+    /* Motion demo */
+    .motion-demo { display: flex; flex-wrap: wrap; gap: 2em; margin: 1em 0; align-items: flex-start; }
     .motion-demo-item { text-align: center; }
     .motion-demo-box {
       width: 3em;
       height: 3em;
-      border: 1px solid ButtonBorder;
-      background: ButtonFace;
+      background: var(--color-surface-raised);
+      border: 2px solid rgba(45, 168, 220, 0.3);
+      border-radius: 6px;
       cursor: pointer;
       transition-property: transform;
       transition-duration: 0s;
@@ -320,35 +384,60 @@
     .motion-demo-box[data-duration="default"] { transition-duration: var(--duration-default); }
     .motion-demo-box[data-duration="slow"]    { transition-duration: var(--duration-slow); }
 
-    /* ── Icon grid ── */
-    .icon-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1em;
-      margin: 1em 0;
-      padding-left: 0;
-      list-style: none;
-    }
+    /* Icon grid */
+    .icon-grid { display: flex; flex-wrap: wrap; gap: 1em; margin: 1em 0; padding: 0; list-style: none; }
     .icon-item {
-      border: 1px solid ButtonBorder;
+      background: white;
+      border: 1px solid rgba(45, 168, 220, 0.18);
+      border-radius: 8px;
       padding: 0.75em;
       text-align: center;
       min-width: 5em;
+      box-shadow: var(--shadow-raised);
     }
-    .icon-item svg { display: block; margin: 0 auto 0.25em; }
+    .icon-item svg { display: block; margin: 0 auto 0.25em; color: var(--color-primary); }
 
-    /* ── Native controls ── */
+    /* Form controls */
     button, input, select, textarea, meter, progress {
-      appearance: auto;
-      font: revert;
-      color: revert;
-      background: revert;
-      border: revert;
-      border-radius: revert;
-      padding: revert;
+      font-family: var(--font-body);
     }
 
-    a { color: LinkText; text-decoration: underline; }
+    input[type="text"], input[type="email"], select, textarea {
+      border: 1px solid rgba(45, 168, 220, 0.4);
+      border-radius: 4px;
+      padding: 0.4em 0.6em;
+      background: white;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 1px;
+    }
+
+    button[type="button"], input[type="submit"], input[type="button"] {
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 0.4em 1em;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: var(--font-size-small);
+      transition: background var(--duration-fast) var(--ease-default);
+    }
+
+    button[type="button"]:hover,
+    input[type="submit"]:hover,
+    input[type="button"]:hover { background: #1E8AC0; }
+
+    button[type="button"]:disabled,
+    button:disabled {
+      background: rgba(45, 168, 220, 0.3);
+      cursor: not-allowed;
+    }
+
+    /* Progress / meter */
+    progress, meter { width: 100%; max-width: 320px; display: block; margin: 0.5em 0; }
 
     @media (prefers-reduced-motion: reduce) {
       .motion-demo-box { transition: none !important; }
@@ -356,7 +445,7 @@
 
     @media print {
       .toolbar { display: none; }
-      body { margin: 0.5in; }
+      body { padding: 0.5in; background: white; }
     }
   </style>
 </head>
@@ -370,20 +459,14 @@
     </div>
 
     <header>
-      <h1 class="editable" contenteditable="true">Brand Design System</h1>
-      <p class="editable" contenteditable="true"><strong>Brand:</strong> Replace with brand name</p>
-      <p class="editable" contenteditable="true"><strong>Version:</strong> 0.1 &nbsp; <strong>Owner:</strong> Replace with owner &nbsp; <strong>Last updated:</strong> Replace with date</p>
-      <p class="editable" contenteditable="true">This document defines the approved visual, written, and interaction standards for branded content and product UI. It is a living reference for designers, developers, writers, marketers, and external partners.</p>
+      <h1 class="editable" contenteditable="true">Machinations</h1>
+      <p class="editable" contenteditable="true"><strong>Brand:</strong> Machinations</p>
+      <p class="editable" contenteditable="true"><strong>Version:</strong> 0.1 &nbsp; <strong>Owner:</strong> Design &nbsp; <strong>Last updated:</strong> 2026-06-04</p>
+      <p class="editable" contenteditable="true">This document defines the visual, written, and interaction standards for Machinations — a game of beautiful kingdoms and terrible people. It is the reference for designers, developers, writers, and partners.</p>
     </header>
 
     <aside class="note edit-hint">
-      <strong>How to use this template:</strong>
-      <ol>
-        <li>Click any field to edit it directly in the browser.</li>
-        <li>Type any hex or CSS color value into a swatch label — the preview updates live.</li>
-        <li>Use the toolbar to download an editable copy or a clean read-only version.</li>
-        <li>Replace the CSS below the <strong>BRAND TOKENS</strong> block when you are ready to apply your brand's visual style.</li>
-      </ol>
+      <strong>How to use this document:</strong> Click any field to edit it directly. Type any hex or CSS color into a swatch label to preview it live. Use the toolbar to download an editable or read-only copy.
     </aside>
 
     <nav aria-label="Table of contents">
@@ -406,58 +489,53 @@
       </ul>
     </nav>
 
-    <!-- ═══════════════════════════════════════════════════════ -->
-
     <section id="brand-foundation">
       <h2>1. Brand foundation</h2>
       <div class="grid-two">
         <article>
           <h3>Brand promise</h3>
-          <p class="editable" contenteditable="true">Write the central promise of the brand. What does the brand consistently help people do, feel, or achieve?</p>
+          <p class="editable" contenteditable="true">The purest pleasure in gaming: a perfectly executed betrayal. Machinations wraps the darkest strategic ambitions in a world so beautiful it almost feels wrong to scheme — and that feeling is the game.</p>
         </article>
         <article>
           <h3>Audience</h3>
-          <p class="editable" contenteditable="true">Describe the primary users, buyers, and stakeholders. Note any audiences deliberately excluded from the design target.</p>
+          <p class="editable" contenteditable="true">Strategy gamers (25–45) who love social dynamics and political depth. Fans of Diplomacy, Blood on the Clocktower, and Game of Thrones. Players who find Catan too friendly and want something that rewards reading people as much as reading the board.</p>
         </article>
         <article>
           <h3>Personality</h3>
-          <p class="editable" contenteditable="true">List 3–5 traits. Example: clear, practical, precise, warm, expert.</p>
+          <p class="editable" contenteditable="true">Deceptively warm. Wickedly clever. Aesthetically generous. Quietly ruthless. Machinations is the friend who brings you flowers and takes your throne.</p>
         </article>
         <article>
           <h3>Not this</h3>
-          <p class="editable" contenteditable="true">List traits the brand should avoid. Example: flashy, vague, childish, overly formal, aggressive.</p>
+          <p class="editable" contenteditable="true">Grimdark. Aggressively violent. Gothic browns and blacks. Overt menace. The darkness is always implied, never announced — the brand never winks at the player about what's coming.</p>
         </article>
         <article>
           <h3>Mission</h3>
-          <p class="editable" contenteditable="true">State what the organization exists to do and why it matters. This is internal direction, not a tagline.</p>
+          <p class="editable" contenteditable="true">To make every act of treachery feel like a beautiful memory. The game should be the most fun you've ever had doing something terrible to people you like.</p>
         </article>
         <article>
           <h3>Positioning</h3>
-          <p class="editable" contenteditable="true">Describe where the brand sits relative to alternatives. Who it is not for is as important as who it is for.</p>
+          <p class="editable" contenteditable="true">Where Studio Ghibli meets Game of Thrones. The only strategy game that looks like a pastoral anime and plays like a Succession finale. The juxtaposition of the visuals and the gameplay IS the product.</p>
         </article>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════ -->
-
     <section id="logo">
       <h2>2. Logo and identity</h2>
-
       <div class="grid-two">
         <div class="component-example">
-          <h3>Primary logo</h3>
-          <div class="placeholder-logo editable" contenteditable="true">LOGO PLACEHOLDER</div>
-          <p class="editable" contenteditable="true">Describe correct usage, clear space, minimum size, background rules, and alignment.</p>
+          <h3>Primary wordmark</h3>
+          <div class="placeholder-logo editable" contenteditable="true">Machinations</div>
+          <p class="editable" contenteditable="true">The wordmark is set in Cinzel, a classical Roman-inspired serif. The weight and formality of the letterforms signal a serious game; the pastoral color context undermines that seriousness in exactly the right way. Minimum width: 180px. Clear space: 1× cap height on all sides.</p>
         </div>
         <div class="component-example">
-          <h3>Logo on dark background</h3>
-          <div class="placeholder-logo editable" contenteditable="true" style="background:#222;color:#fff;border-color:#555;">LOGO ON DARK</div>
-          <p class="editable" contenteditable="true">Describe when and how to use the reversed or light-on-dark variant.</p>
+          <h3>Wordmark on dark or scenic background</h3>
+          <div class="placeholder-logo editable" contenteditable="true" style="background: linear-gradient(135deg, #1a6e3c, #2b9fd8); color: white; border-color: transparent;">Machinations</div>
+          <p class="editable" contenteditable="true">On photographic or gradient backgrounds, use the white wordmark. The slight drop shadow visible in the hero treatment is permitted only on photographic backgrounds — never on flat color backgrounds.</p>
         </div>
         <div class="component-example">
           <h3>Symbol / mark only</h3>
-          <div class="placeholder-logo editable" contenteditable="true">MARK</div>
-          <p class="editable" contenteditable="true">Describe when the stand-alone mark may be used without the wordmark (app icons, favicons, small sizes).</p>
+          <div class="placeholder-logo editable" contenteditable="true" style="font-size: 1.2em; letter-spacing: 0.2em;">M</div>
+          <p class="editable" contenteditable="true">A single Cinzel "M" may be used as a compact mark for app icons, favicons, and contexts under 40px. Do not use the full wordmark at sizes where it becomes illegible.</p>
         </div>
       </div>
 
@@ -467,72 +545,70 @@
         </thead>
         <tbody>
           <tr>
-            <td class="editable" contenteditable="true">Use the primary logo on light backgrounds.</td>
-            <td class="editable" contenteditable="true">Do not stretch, rotate, recolor, or add effects.</td>
-            <td class="editable" contenteditable="true">Replace with specific brand rules.</td>
+            <td class="editable" contenteditable="true">Wordmark on light or pastoral backgrounds.</td>
+            <td class="editable" contenteditable="true">Do not recolor the wordmark in brand greens or golds — this undermines the tension between the cheerful palette and the dark letterforms.</td>
+            <td class="editable" contenteditable="true">The dark wordmark on a bright background IS the brand identity. Preserve it.</td>
           </tr>
           <tr>
-            <td class="editable" contenteditable="true">Use the reversed logo on dark or brand-color backgrounds.</td>
-            <td class="editable" contenteditable="true">Do not place on busy or low-contrast backgrounds.</td>
-            <td class="editable" contenteditable="true">Minimum clear space = X logo height on each side.</td>
+            <td class="editable" contenteditable="true">White wordmark on photographic scenic backgrounds.</td>
+            <td class="editable" contenteditable="true">Do not place the wordmark on busy, low-contrast, or abstract backgrounds.</td>
+            <td class="editable" contenteditable="true">The background should read as beautiful and pastoral, not generic.</td>
           </tr>
           <tr>
-            <td class="editable" contenteditable="true">Use the symbol mark only when space is limited.</td>
-            <td class="editable" contenteditable="true">Do not use outdated or unapproved marks.</td>
-            <td class="editable" contenteditable="true">Link to asset downloads here.</td>
+            <td class="editable" contenteditable="true">Compact M mark for icons and small formats.</td>
+            <td class="editable" contenteditable="true">Do not use non-Cinzel typefaces as a substitute. Do not add decorative elements to the mark.</td>
+            <td class="editable" contenteditable="true">The simplicity is intentional. Let the word do the work.</td>
           </tr>
         </tbody>
       </table>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════ -->
-
     <section id="color">
       <h2>3. Color system</h2>
-      <p class="editable" contenteditable="true">Define the approved palette and what each color is for. Swatch previews are driven by the <strong>BRAND TOKENS</strong> CSS block — update the variables there to change the colors here. Type any hex or CSS value directly into a swatch label to preview a color in the browser. Include contrast guidance for all text-on-background combinations.</p>
+      <p class="editable" contenteditable="true">The Machinations palette is drawn from a Frieren-style summer afternoon: sky blue, meadow green, warm gold. These colors are cheerful, pastoral, and completely at odds with what you're about to do to your friends. That tension is intentional. Update the <strong>BRAND TOKENS</strong> CSS block to change these values globally.</p>
 
       <ul class="swatch-list" aria-label="Color palette">
         <li class="swatch">
-          <div class="swatch-box swatch-color-primary" role="img" aria-label="Primary color preview"></div>
-          <strong class="editable" contenteditable="true">Primary</strong><br>
-          <code class="editable" contenteditable="true">#000000</code><br>
-          <span class="editable" contenteditable="true">Primary actions, active navigation, key brand moments.</span>
+          <div class="swatch-box swatch-color-primary" role="img" aria-label="Sky blue preview"></div>
+          <strong class="editable" contenteditable="true">Sky</strong><br>
+          <code class="editable" contenteditable="true">#2DA8DC</code><br>
+          <span class="editable" contenteditable="true">Primary interactive color. Buttons, links, active states, headings.</span>
         </li>
         <li class="swatch">
-          <div class="swatch-box swatch-color-secondary" role="img" aria-label="Secondary color preview"></div>
-          <strong class="editable" contenteditable="true">Secondary</strong><br>
-          <code class="editable" contenteditable="true">#666666</code><br>
-          <span class="editable" contenteditable="true">Supporting elements and secondary emphasis.</span>
+          <div class="swatch-box swatch-color-secondary" role="img" aria-label="Meadow green preview"></div>
+          <strong class="editable" contenteditable="true">Meadow</strong><br>
+          <code class="editable" contenteditable="true">#5BBF1A</code><br>
+          <span class="editable" contenteditable="true">Supporting brand color. Section accents, borders, success-adjacent UI.</span>
         </li>
         <li class="swatch">
-          <div class="swatch-box swatch-color-accent" role="img" aria-label="Accent color preview"></div>
-          <strong class="editable" contenteditable="true">Accent</strong><br>
-          <code class="editable" contenteditable="true">#0055cc</code><br>
-          <span class="editable" contenteditable="true">Links, CTAs, highlights that contrast with primary.</span>
+          <div class="swatch-box swatch-color-accent" role="img" aria-label="Gold accent preview"></div>
+          <strong class="editable" contenteditable="true">Gold</strong><br>
+          <code class="editable" contenteditable="true">#F0C030</code><br>
+          <span class="editable" contenteditable="true">Highlights, focus rings, special callouts, hero moments.</span>
         </li>
         <li class="swatch">
-          <div class="swatch-box swatch-color-background" role="img" aria-label="Background color preview"></div>
-          <strong class="editable" contenteditable="true">Background</strong><br>
-          <code class="editable" contenteditable="true">#ffffff</code><br>
-          <span class="editable" contenteditable="true">Page and surface backgrounds.</span>
+          <div class="swatch-box swatch-color-background" role="img" aria-label="Sky white background preview"></div>
+          <strong class="editable" contenteditable="true">Sky White</strong><br>
+          <code class="editable" contenteditable="true">#EFF7FD</code><br>
+          <span class="editable" contenteditable="true">Page background. Evokes open sky, not clinical white.</span>
         </li>
         <li class="swatch">
-          <div class="swatch-box swatch-color-success" role="img" aria-label="Success color preview"></div>
-          <strong class="editable" contenteditable="true">Success</strong><br>
-          <code class="editable" contenteditable="true">#1a7f37</code><br>
-          <span class="editable" contenteditable="true">Positive feedback, confirmation, and completion states.</span>
+          <div class="swatch-box swatch-color-success" role="img" aria-label="Forest green preview"></div>
+          <strong class="editable" contenteditable="true">Forest</strong><br>
+          <code class="editable" contenteditable="true">#3AAA48</code><br>
+          <span class="editable" contenteditable="true">Success and confirmation states.</span>
         </li>
         <li class="swatch">
-          <div class="swatch-box swatch-color-warning" role="img" aria-label="Warning color preview"></div>
-          <strong class="editable" contenteditable="true">Warning</strong><br>
-          <code class="editable" contenteditable="true">#cc8800</code><br>
-          <span class="editable" contenteditable="true">Caution, non-critical alerts, advisory states.</span>
+          <div class="swatch-box swatch-color-warning" role="img" aria-label="Amber warning preview"></div>
+          <strong class="editable" contenteditable="true">Harvest</strong><br>
+          <code class="editable" contenteditable="true">#E09A18</code><br>
+          <span class="editable" contenteditable="true">Caution and advisory states. Warm, never alarming.</span>
         </li>
         <li class="swatch">
-          <div class="swatch-box swatch-color-error" role="img" aria-label="Error color preview"></div>
-          <strong class="editable" contenteditable="true">Error</strong><br>
-          <code class="editable" contenteditable="true">#cc0000</code><br>
-          <span class="editable" contenteditable="true">Failure, destructive action warnings, validation errors.</span>
+          <div class="swatch-box swatch-color-error" role="img" aria-label="Betrayal red preview"></div>
+          <strong class="editable" contenteditable="true">Betrayal</strong><br>
+          <code class="editable" contenteditable="true">#C82828</code><br>
+          <span class="editable" contenteditable="true">Errors, destructive actions, and the rare honest moment. Use sparingly — the rarity gives it weight.</span>
         </li>
       </ul>
 
@@ -544,154 +620,131 @@
         <tbody>
           <tr>
             <td><code>--color-primary</code></td>
-            <td><code class="editable" contenteditable="true">#000000</code></td>
-            <td class="editable" contenteditable="true">Primary buttons, active navigation, key highlights.</td>
+            <td><code class="editable" contenteditable="true">#2DA8DC</code></td>
+            <td class="editable" contenteditable="true">Buttons, links, active navigation, heading color.</td>
           </tr>
           <tr>
             <td><code>--color-secondary</code></td>
-            <td><code class="editable" contenteditable="true">#666666</code></td>
-            <td class="editable" contenteditable="true">Supporting elements.</td>
+            <td><code class="editable" contenteditable="true">#5BBF1A</code></td>
+            <td class="editable" contenteditable="true">Section borders, dividers, secondary emphasis.</td>
           </tr>
           <tr>
             <td><code>--color-accent</code></td>
-            <td><code class="editable" contenteditable="true">#0055cc</code></td>
-            <td class="editable" contenteditable="true">Links, CTAs, interactive highlights.</td>
+            <td><code class="editable" contenteditable="true">#F0C030</code></td>
+            <td class="editable" contenteditable="true">Focus indicators, gold highlights, hero callouts.</td>
           </tr>
           <tr>
             <td><code>--color-background</code></td>
-            <td><code class="editable" contenteditable="true">#ffffff</code></td>
-            <td class="editable" contenteditable="true">Page, card, and panel backgrounds.</td>
+            <td><code class="editable" contenteditable="true">#EFF7FD</code></td>
+            <td class="editable" contenteditable="true">Page background.</td>
           </tr>
           <tr>
             <td><code>--color-surface-raised</code></td>
-            <td><code class="editable" contenteditable="true">#f5f5f5</code></td>
-            <td class="editable" contenteditable="true">Elevated cards, modals, dropdowns.</td>
+            <td><code class="editable" contenteditable="true">#DDEEF8</code></td>
+            <td class="editable" contenteditable="true">Cards, table headers, note backgrounds.</td>
           </tr>
           <tr>
             <td><code>--color-text</code></td>
-            <td><code class="editable" contenteditable="true">#000000</code></td>
-            <td class="editable" contenteditable="true">Default body text.</td>
+            <td><code class="editable" contenteditable="true">#1A2030</code></td>
+            <td class="editable" contenteditable="true">Primary body text.</td>
           </tr>
           <tr>
             <td><code>--color-text-muted</code></td>
-            <td><code class="editable" contenteditable="true">#666666</code></td>
-            <td class="editable" contenteditable="true">Secondary labels, captions, placeholder text.</td>
-          </tr>
-          <tr>
-            <td><code>--color-success</code></td>
-            <td><code class="editable" contenteditable="true">#1a7f37</code></td>
-            <td class="editable" contenteditable="true">Success states.</td>
-          </tr>
-          <tr>
-            <td><code>--color-warning</code></td>
-            <td><code class="editable" contenteditable="true">#cc8800</code></td>
-            <td class="editable" contenteditable="true">Warning states.</td>
+            <td><code class="editable" contenteditable="true">#4A6275</code></td>
+            <td class="editable" contenteditable="true">Captions, secondary labels, metadata.</td>
           </tr>
           <tr>
             <td><code>--color-error</code></td>
-            <td><code class="editable" contenteditable="true">#cc0000</code></td>
-            <td class="editable" contenteditable="true">Error and destructive states.</td>
+            <td><code class="editable" contenteditable="true">#C82828</code></td>
+            <td class="editable" contenteditable="true">Errors and destructive states. The only color that acknowledges the game's true nature.</td>
           </tr>
         </tbody>
       </table>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════ -->
-
     <section id="typography">
       <h2>4. Typography</h2>
-      <p class="editable" contenteditable="true">Define typefaces, fallback fonts, size scale, weights, line heights, and usage rules. The preview below reads from <strong>BRAND TOKENS</strong> — update <code>--font-heading</code>, <code>--font-body</code>, and the <code>--font-size-*</code> variables to see the effect.</p>
+      <p class="editable" contenteditable="true">Cinzel provides the gravitas of a royal proclamation. Nunito provides the warmth of a village greeting. Together they are Machinations: a game that sounds official and feels friendly right up until it doesn't.</p>
 
       <div class="component-example">
         <h3>Type scale preview</h3>
-        <!-- These paragraphs use .type-* classes that reference brand token vars.
-             This keeps the document heading outline clean while showing the type scale. -->
-        <p class="type-sample type-display editable" contenteditable="true">Display — Hero headline</p>
-        <p class="type-sample type-h1 editable" contenteditable="true">Heading 1 — Page title</p>
-        <p class="type-sample type-h2 editable" contenteditable="true">Heading 2 — Section header</p>
-        <p class="type-sample type-h3 editable" contenteditable="true">Heading 3 — Subsection header</p>
-        <p class="type-sample type-body editable" contenteditable="true">Body — Default paragraph text. Replace with the preferred length, tone, and reading density for the brand.</p>
-        <p class="type-sample type-small editable" contenteditable="true">Small — Secondary copy, helper text, metadata.</p>
-        <p class="type-sample type-caption editable" contenteditable="true">Caption — Image captions, legal text, fine print.</p>
+        <p class="type-sample type-display editable" contenteditable="true">Machinations</p>
+        <p class="type-sample type-h1 editable" contenteditable="true">The Kingdom of Velmoor</p>
+        <p class="type-sample type-h2 editable" contenteditable="true">Alliance & Treachery Rules</p>
+        <p class="type-sample type-h3 editable" contenteditable="true">On the Nature of Promises</p>
+        <p class="type-sample type-body editable" contenteditable="true">Body — Gather your allies carefully. Every pact is a promise, and every promise is a weapon waiting to be turned. The kingdom remembers nothing; the players remember everything.</p>
+        <p class="type-sample type-small editable" contenteditable="true">Small — Round 3 of 7 · 4 players remaining · 2 alliances active</p>
+        <p class="type-sample type-caption editable" contenteditable="true">Caption — All alliances are non-binding. The game assumes no honor among players.</p>
       </div>
 
       <table>
         <thead>
-          <tr><th>Style</th><th>Token</th><th>Typeface</th><th>Size</th><th>Weight</th><th>Line height</th><th>Usage</th></tr>
+          <tr><th>Style</th><th>Token</th><th>Typeface</th><th>Size</th><th>Weight</th><th>Usage</th></tr>
         </thead>
         <tbody>
           <tr>
             <td>Display</td>
             <td><code>--font-size-display</code></td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Hero sections, campaign pages.</td>
+            <td class="editable" contenteditable="true">Cinzel</td>
+            <td class="editable" contenteditable="true">48px</td>
+            <td class="editable" contenteditable="true">700</td>
+            <td class="editable" contenteditable="true">Hero wordmark, splash screens, box title.</td>
           </tr>
           <tr>
             <td>Heading 1</td>
             <td><code>--font-size-h1</code></td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Page-level titles.</td>
+            <td class="editable" contenteditable="true">Cinzel</td>
+            <td class="editable" contenteditable="true">36px</td>
+            <td class="editable" contenteditable="true">700</td>
+            <td class="editable" contenteditable="true">Page titles, chapter headers in rulebook.</td>
           </tr>
           <tr>
             <td>Heading 2</td>
             <td><code>--font-size-h2</code></td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Section headers.</td>
+            <td class="editable" contenteditable="true">Cinzel</td>
+            <td class="editable" contenteditable="true">28px</td>
+            <td class="editable" contenteditable="true">600</td>
+            <td class="editable" contenteditable="true">Section headers, card category labels.</td>
           </tr>
           <tr>
             <td>Heading 3</td>
             <td><code>--font-size-h3</code></td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Subsection labels and card headers.</td>
+            <td class="editable" contenteditable="true">Cinzel</td>
+            <td class="editable" contenteditable="true">22px</td>
+            <td class="editable" contenteditable="true">600</td>
+            <td class="editable" contenteditable="true">Subsections, card titles.</td>
           </tr>
           <tr>
             <td>Body</td>
             <td><code>--font-size-body</code></td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Default content and product UI text.</td>
+            <td class="editable" contenteditable="true">Nunito</td>
+            <td class="editable" contenteditable="true">16px</td>
+            <td class="editable" contenteditable="true">400</td>
+            <td class="editable" contenteditable="true">Rules text, descriptions, UI copy.</td>
           </tr>
           <tr>
             <td>Small</td>
             <td><code>--font-size-small</code></td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Form labels, tabs, buttons, navigation.</td>
+            <td class="editable" contenteditable="true">Nunito</td>
+            <td class="editable" contenteditable="true">14px</td>
+            <td class="editable" contenteditable="true">500</td>
+            <td class="editable" contenteditable="true">Labels, buttons, status indicators.</td>
           </tr>
           <tr>
             <td>Caption</td>
             <td><code>--font-size-caption</code></td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Captions, metadata, legal copy, fine print.</td>
+            <td class="editable" contenteditable="true">Nunito</td>
+            <td class="editable" contenteditable="true">12px</td>
+            <td class="editable" contenteditable="true">400</td>
+            <td class="editable" contenteditable="true">Fine print, legal, card footnotes.</td>
           </tr>
         </tbody>
       </table>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════ -->
-
     <section id="iconography">
       <h2>5. Iconography</h2>
-      <p class="editable" contenteditable="true">Define the approved icon library or custom set, sizing rules, stroke weights, and accessibility requirements. Icons used without visible text labels must have an accessible name via <code>aria-label</code> or a visually hidden element.</p>
+      <p class="editable" contenteditable="true">Icons in Machinations carry the same double nature as everything else: they look clean and pastoral, but they label actions that are anything but. Use line icons with a 2px stroke. Icons should feel handcrafted, not corporate. Replace the example set below with the approved game icon library.</p>
 
       <h3>Size scale</h3>
       <table>
@@ -702,106 +755,78 @@
           <tr>
             <td class="editable" contenteditable="true">Small</td>
             <td class="editable" contenteditable="true">16×16 px</td>
-            <td class="editable" contenteditable="true">Inline with dense text, table rows, compact UI.</td>
+            <td class="editable" contenteditable="true">Inline labels, status badges, dense UI.</td>
           </tr>
           <tr>
             <td class="editable" contenteditable="true">Default</td>
             <td class="editable" contenteditable="true">24×24 px</td>
-            <td class="editable" contenteditable="true">Standard buttons, navigation, form controls.</td>
+            <td class="editable" contenteditable="true">Buttons, navigation, card actions.</td>
           </tr>
           <tr>
             <td class="editable" contenteditable="true">Large</td>
-            <td class="editable" contenteditable="true">32×32 px</td>
-            <td class="editable" contenteditable="true">Empty states, feature illustrations, hero sections.</td>
+            <td class="editable" contenteditable="true">40×40 px</td>
+            <td class="editable" contenteditable="true">Empty states, onboarding, feature illustrations.</td>
           </tr>
         </tbody>
       </table>
 
-      <h3>Example icons</h3>
       <ul class="icon-grid" aria-label="Example icon set">
         <li class="icon-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <small class="editable" contenteditable="true">Info</small>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <small class="editable" contenteditable="true">Alliance</small>
         </li>
         <li class="icon-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          <small class="editable" contenteditable="true">Check</small>
-        </li>
-        <li class="icon-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          <small class="editable" contenteditable="true">Close</small>
-        </li>
-        <li class="icon-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <small class="editable" contenteditable="true">Search</small>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <small class="editable" contenteditable="true">Crown</small>
         </li>
         <li class="icon-item">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <small class="editable" contenteditable="true">User</small>
+          <small class="editable" contenteditable="true">Player</small>
         </li>
         <li class="icon-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
-          <small class="editable" contenteditable="true">Delete</small>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <small class="editable" contenteditable="true">Betray</small>
         </li>
         <li class="icon-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          <small class="editable" contenteditable="true">Edit</small>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <small class="editable" contenteditable="true">Decree</small>
         </li>
         <li class="icon-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <small class="editable" contenteditable="true">Download</small>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <small class="editable" contenteditable="true">Turn</small>
+        </li>
+        <li class="icon-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <small class="editable" contenteditable="true">Resources</small>
+        </li>
+        <li class="icon-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <small class="editable" contenteditable="true">Score</small>
         </li>
       </ul>
-
-      <h3>Usage rules</h3>
-      <table>
-        <thead>
-          <tr><th>Rule</th><th>Details</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="editable" contenteditable="true">Accessibility</td>
-            <td class="editable" contenteditable="true">Icons without visible text labels must have <code>aria-label</code> or <code>title</code>. Purely decorative icons must have <code>aria-hidden="true"</code>.</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Color</td>
-            <td class="editable" contenteditable="true">Icons must meet the same contrast requirements as text (3:1 against adjacent color for UI components). Do not use color alone to communicate meaning.</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Stroke weight</td>
-            <td class="editable" contenteditable="true">Replace with the approved stroke width for your icon set.</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Touch targets</td>
-            <td class="editable" contenteditable="true">Icon-only interactive elements must have a minimum touch target of 44×44 px (WCAG 2.5.5).</td>
-          </tr>
-        </tbody>
-      </table>
     </section>
-
-    <!-- ═══════════════════════════════════════════════════════ -->
 
     <section id="motion">
       <h2>6. Motion and animation</h2>
-      <p class="editable" contenteditable="true">Define easing curves, duration scale, and the rules for when and how animation is used. All motion must respect <code>prefers-reduced-motion</code> — provide static or instant alternatives for users who opt out.</p>
+      <p class="editable" contenteditable="true">Motion in Machinations should feel pastoral and unhurried — like a gentle breeze over rolling hills. There is no urgency in a beautiful place. Even the most devastating move should animate gracefully. All motion must respect <code>prefers-reduced-motion</code>.</p>
 
       <h3>Duration scale</h3>
-      <p>Hover each box to preview the speed. Durations read from <strong>BRAND TOKENS</strong>.</p>
+      <p>Hover each box to preview the speed.</p>
       <div class="motion-demo">
         <div class="motion-demo-item">
           <div class="motion-demo-box" data-duration="fast" aria-label="Fast transition preview"></div>
-          <small>Fast — <span data-var="--duration-fast">100ms</span></small>
-          <p><em class="editable" contenteditable="true">Tooltips, hover states, focus rings.</em></p>
+          <small>Swift — <span data-var="--duration-fast">120ms</span></small>
+          <p><em class="editable" contenteditable="true">Tooltips, hover highlights, focus rings.</em></p>
         </div>
         <div class="motion-demo-item">
           <div class="motion-demo-box" data-duration="default" aria-label="Default transition preview"></div>
-          <small>Default — <span data-var="--duration-default">250ms</span></small>
-          <p><em class="editable" contenteditable="true">Menus, dropdowns, modal entrances.</em></p>
+          <small>Gentle — <span data-var="--duration-default">280ms</span></small>
+          <p><em class="editable" contenteditable="true">Card reveals, panel transitions, modal entrances.</em></p>
         </div>
         <div class="motion-demo-item">
           <div class="motion-demo-box" data-duration="slow" aria-label="Slow transition preview"></div>
-          <small>Slow — <span data-var="--duration-slow">500ms</span></small>
-          <p><em class="editable" contenteditable="true">Page transitions, complex state changes.</em></p>
+          <small>Leisurely — <span data-var="--duration-slow">500ms</span></small>
+          <p><em class="editable" contenteditable="true">Page transitions, score reveals, dramatic moments.</em></p>
         </div>
       </div>
 
@@ -814,104 +839,50 @@
           <tr>
             <td><code>--ease-default</code></td>
             <td><code class="editable" contenteditable="true">ease-in-out</code></td>
-            <td class="editable" contenteditable="true">General UI transitions where both entry and exit should feel smooth.</td>
+            <td class="editable" contenteditable="true">Standard transitions — nothing enters or exits abruptly in this kingdom.</td>
           </tr>
           <tr>
             <td><code>--ease-enter</code></td>
             <td><code class="editable" contenteditable="true">ease-out</code></td>
-            <td class="editable" contenteditable="true">Elements entering the screen — modals, menus, toasts.</td>
+            <td class="editable" contenteditable="true">Elements entering — cards dealing, panels opening.</td>
           </tr>
           <tr>
             <td><code>--ease-exit</code></td>
             <td><code class="editable" contenteditable="true">ease-in</code></td>
-            <td class="editable" contenteditable="true">Elements leaving the screen.</td>
+            <td class="editable" contenteditable="true">Elements leaving — players eliminated, alliances dissolved.</td>
           </tr>
           <tr>
             <td><code>--ease-spring</code></td>
             <td><code class="editable" contenteditable="true">cubic-bezier(0.34, 1.56, 0.64, 1)</code></td>
-            <td class="editable" contenteditable="true">Playful, bouncy entrance — use sparingly.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Motion principles</h3>
-      <table>
-        <thead>
-          <tr><th>Principle</th><th>Guideline</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="editable" contenteditable="true">Purposeful</td>
-            <td class="editable" contenteditable="true">Every animation must serve a function — communicate state, guide attention, or provide feedback. Decorative motion is discouraged.</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Reduced motion</td>
-            <td class="editable" contenteditable="true">All animations must degrade gracefully when <code>prefers-reduced-motion: reduce</code> is active.</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Duration</td>
-            <td class="editable" contenteditable="true">Prefer short durations. Animations longer than 400 ms feel slow in UI contexts.</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Flashing</td>
-            <td class="editable" contenteditable="true">Never produce content that flashes more than 3 times per second (WCAG 2.3.1).</td>
+            <td class="editable" contenteditable="true">Celebratory moments only — victory flourishes, achievement unlocks.</td>
           </tr>
         </tbody>
       </table>
     </section>
-
-    <!-- ═══════════════════════════════════════════════════════ -->
 
     <section id="imagery">
       <h2>7. Imagery and photography</h2>
-      <p class="editable" contenteditable="true">Define the approved visual style for photography, illustration, and other media. Imagery should reinforce brand personality and follow accessibility requirements.</p>
+      <p class="editable" contenteditable="true">All Machinations imagery must be beautiful, pastoral, and completely silent about what is actually happening in the game. Think rolling hills, golden afternoons, cheerful villages. The art direction IS the joke — and the player is in on it only after they've played.</p>
 
       <div class="grid-two">
         <article>
-          <h3>Photography style</h3>
-          <p class="editable" contenteditable="true">Describe the approved photographic style. Example: natural light preferred, authentic candid moments, diverse and representative subjects, avoid staged stock-photo clichés.</p>
+          <h3>Illustration style</h3>
+          <p class="editable" contenteditable="true">Frieren-style anime backgrounds: vivid natural greens and blues, volumetric clouds, soft depth-of-field blur on distant elements, warm directional sunlight. Characters should look friendly and trustworthy. This is mandatory.</p>
         </article>
         <article>
           <h3>What to avoid</h3>
-          <p class="editable" contenteditable="true">List what the brand does not use in imagery. Example: no heavy filters, no staged poses, no imagery that lacks diversity, no images that conflict with brand values.</p>
+          <p class="editable" contenteditable="true">No swords, blood, or overt conflict imagery. No skulls, dark forests, or gothic architecture. No menacing expressions. If the art would look at home in a grimdark RPG, it is wrong for Machinations.</p>
         </article>
         <article>
-          <h3>Illustration style</h3>
-          <p class="editable" contenteditable="true">Describe the approved illustration approach. Example: flat geometric style, consistent stroke weight, uses brand palette only, no gradients except on approved elements.</p>
+          <h3>Color treatment</h3>
+          <p class="editable" contenteditable="true">Images should feel warm and slightly oversaturated — the kind of golden afternoon that makes you lower your guard. No desaturation, no dramatic blue-hour tones, no horror-film color grading.</p>
         </article>
         <article>
-          <h3>Icon vs. illustration</h3>
-          <p class="editable" contenteditable="true">Define when to use an icon versus an illustration. Example: icons for UI actions, illustrations for empty states and onboarding.</p>
+          <h3>Composition</h3>
+          <p class="editable" contenteditable="true">Wide, open vistas with rolling hills and blue sky. The visual language of freedom, abundance, and safety. This makes what happens next in the game feel that much more delicious.</p>
         </article>
       </div>
-
-      <h3>Accessibility requirements for imagery</h3>
-      <table>
-        <thead>
-          <tr><th>Type</th><th>Requirement</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="editable" contenteditable="true">Informative images</td>
-            <td class="editable" contenteditable="true">Must have descriptive alt text that conveys the same information as the image.</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Decorative images</td>
-            <td class="editable" contenteditable="true">Must use <code>alt=""</code> (empty string) so screen readers skip them.</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Text in images</td>
-            <td class="editable" contenteditable="true">Avoid. If necessary, include the full text in alt and ensure 4.5:1 contrast within the image.</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Complex images</td>
-            <td class="editable" contenteditable="true">Charts, infographics, and diagrams must have a long description or an accessible data table alternative.</td>
-          </tr>
-        </tbody>
-      </table>
     </section>
-
-    <!-- ═══════════════════════════════════════════════════════ -->
 
     <section id="voice">
       <h2>8. Voice and writing</h2>
@@ -919,32 +890,33 @@
         <article>
           <h3>Voice principles</h3>
           <ul>
-            <li class="editable" contenteditable="true">Principle 1: Replace with rule.</li>
-            <li class="editable" contenteditable="true">Principle 2: Replace with rule.</li>
-            <li class="editable" contenteditable="true">Principle 3: Replace with rule.</li>
+            <li class="editable" contenteditable="true">Warm and inviting. Every sentence should sound like an invitation to a lovely afternoon.</li>
+            <li class="editable" contenteditable="true">Pastoral vocabulary. Use the language of kingdoms, harvests, alliances, and councils — never the language of war.</li>
+            <li class="editable" contenteditable="true">Never break the fourth wall. The copy never acknowledges that backstabbing is the point. Let the players discover that themselves.</li>
           </ul>
         </article>
         <article>
           <h3>Word choices</h3>
           <table>
             <thead>
-              <tr><th>Use</th><th>Avoid</th><th>Reason</th></tr>
+              <tr><th>Use</th><th>Avoid</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td class="editable" contenteditable="true">Clear product terms</td>
-                <td class="editable" contenteditable="true">Internal jargon or code names</td>
-                <td class="editable" contenteditable="true">Replace with reason.</td>
+                <td class="editable" contenteditable="true">Alliance, pact, compact</td>
+                <td class="editable" contenteditable="true">Deal, bargain, trade</td>
               </tr>
               <tr>
-                <td class="editable" contenteditable="true">Specific user actions</td>
-                <td class="editable" contenteditable="true">Vague marketing language</td>
-                <td class="editable" contenteditable="true">Replace with reason.</td>
+                <td class="editable" contenteditable="true">Kingdom, realm, province</td>
+                <td class="editable" contenteditable="true">Territory, zone, area</td>
               </tr>
               <tr>
-                <td class="editable" contenteditable="true">Active voice</td>
-                <td class="editable" contenteditable="true">Passive constructions</td>
-                <td class="editable" contenteditable="true">Clearer and more direct.</td>
+                <td class="editable" contenteditable="true">Council, decree, proclamation</td>
+                <td class="editable" contenteditable="true">Move, action, play</td>
+              </tr>
+              <tr>
+                <td class="editable" contenteditable="true">Recalled, reassigned, retired</td>
+                <td class="editable" contenteditable="true">Eliminated, killed, removed</td>
               </tr>
             </tbody>
           </table>
@@ -955,408 +927,305 @@
         <h3>Microcopy examples</h3>
         <table>
           <thead>
-            <tr><th>Context</th><th>Approved copy</th><th>Notes</th></tr>
+            <tr><th>Context</th><th>Copy</th><th>Notes</th></tr>
           </thead>
           <tbody>
             <tr>
               <td>Error</td>
-              <td class="editable" contenteditable="true">Something went wrong. Try again, or contact support if the problem continues.</td>
-              <td class="editable" contenteditable="true">Never blame the user. Always offer a next step.</td>
+              <td class="editable" contenteditable="true">The council has rejected your proposal. Perhaps a different approach?</td>
+              <td class="editable" contenteditable="true">Never blame the player. The council is at fault.</td>
             </tr>
             <tr>
               <td>Empty state</td>
-              <td class="editable" contenteditable="true">No projects yet. Create your first project to begin.</td>
-              <td class="editable" contenteditable="true">Explain what belongs here and provide a clear action.</td>
+              <td class="editable" contenteditable="true">Your kingdom awaits its first intrigue. Gather your allies.</td>
+              <td class="editable" contenteditable="true">Frame emptiness as potential, not absence.</td>
             </tr>
             <tr>
               <td>Success</td>
-              <td class="editable" contenteditable="true">Saved.</td>
-              <td class="editable" contenteditable="true">Short and confirming. Avoid exclamation marks.</td>
+              <td class="editable" contenteditable="true">Your move has been noted.</td>
+              <td class="editable" contenteditable="true">Ominously neutral. The kingdom is watching.</td>
             </tr>
             <tr>
-              <td>Destructive confirmation</td>
-              <td class="editable" contenteditable="true">Delete this project? This cannot be undone.</td>
-              <td class="editable" contenteditable="true">State the consequence plainly. Avoid vague language.</td>
+              <td>Alliance formed</td>
+              <td class="editable" contenteditable="true">A pact has been sealed. How fortunate for all involved.</td>
+              <td class="editable" contenteditable="true">The "how fortunate" is doing a lot of work here. Keep it.</td>
             </tr>
             <tr>
-              <td>Loading</td>
-              <td class="editable" contenteditable="true">Loading…</td>
-              <td class="editable" contenteditable="true">Keep it simple. Add estimated time if available.</td>
+              <td>Player recalled</td>
+              <td class="editable" contenteditable="true">Lord Ashvane has been recalled to the capital. The kingdom remembers their service.</td>
+              <td class="editable" contenteditable="true">Elimination should sound like a polite announcement, not a defeat.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════ -->
-
     <section id="layout">
       <h2>9. Layout and spacing</h2>
-      <p class="editable" contenteditable="true">Define grid, spacing, breakpoints, page width, and responsive behavior. Bar widths below read from <strong>BRAND TOKENS</strong> — update the <code>--space-*</code> variables to see them scale.</p>
+      <p class="editable" contenteditable="true">Generous spacing. Open fields don't crowd each other, and neither should UI elements. The spacing scale is slightly larger than convention to reflect the pastoral, unhurried nature of the brand.</p>
 
       <h3>Spacing scale</h3>
       <div class="spacing-visual" aria-label="Spacing scale preview">
         <div class="spacing-item">
           <code>--space-2xs</code>
-          <div class="spacing-bar" style="width: var(--space-2xs);" title="--space-2xs"></div>
-          <span class="editable" contenteditable="true">Hairline gaps, icon padding.</span>
+          <div class="spacing-bar" style="width: var(--space-2xs);"></div>
+          <span class="editable" contenteditable="true">4 px — Icon padding, hairline gaps.</span>
         </div>
         <div class="spacing-item">
           <code>--space-xs</code>
-          <div class="spacing-bar" style="width: var(--space-xs);" title="--space-xs"></div>
-          <span class="editable" contenteditable="true">Tight inline spacing, dense list items.</span>
+          <div class="spacing-bar" style="width: var(--space-xs);"></div>
+          <span class="editable" contenteditable="true">8 px — Dense inline spacing.</span>
         </div>
         <div class="spacing-item">
           <code>--space-sm</code>
-          <div class="spacing-bar" style="width: var(--space-sm);" title="--space-sm"></div>
-          <span class="editable" contenteditable="true">Compact components, small button padding.</span>
+          <div class="spacing-bar" style="width: var(--space-sm);"></div>
+          <span class="editable" contenteditable="true">12 px — Compact component padding.</span>
         </div>
         <div class="spacing-item">
           <code>--space-md</code>
-          <div class="spacing-bar" style="width: var(--space-md);" title="--space-md"></div>
-          <span class="editable" contenteditable="true">Default component padding and stack spacing.</span>
+          <div class="spacing-bar" style="width: var(--space-md);"></div>
+          <span class="editable" contenteditable="true">20 px — Default component spacing.</span>
         </div>
         <div class="spacing-item">
           <code>--space-lg</code>
-          <div class="spacing-bar" style="width: var(--space-lg);" title="--space-lg"></div>
-          <span class="editable" contenteditable="true">Card padding, form group spacing.</span>
+          <div class="spacing-bar" style="width: var(--space-lg);"></div>
+          <span class="editable" contenteditable="true">32 px — Card padding, group spacing.</span>
         </div>
         <div class="spacing-item">
           <code>--space-xl</code>
-          <div class="spacing-bar" style="width: var(--space-xl);" title="--space-xl"></div>
-          <span class="editable" contenteditable="true">Section separators, major layout gaps.</span>
+          <div class="spacing-bar" style="width: var(--space-xl);"></div>
+          <span class="editable" contenteditable="true">48 px — Section separation.</span>
         </div>
         <div class="spacing-item">
           <code>--space-2xl</code>
-          <div class="spacing-bar" style="width: var(--space-2xl);" title="--space-2xl"></div>
-          <span class="editable" contenteditable="true">Page-level section breaks, hero padding.</span>
+          <div class="spacing-bar" style="width: var(--space-2xl);"></div>
+          <span class="editable" contenteditable="true">80 px — Hero padding, major page breaks.</span>
         </div>
       </div>
 
       <h3>Breakpoints</h3>
       <table>
         <thead>
-          <tr><th>Name</th><th>Min width</th><th>Layout behavior</th></tr>
+          <tr><th>Name</th><th>Min width</th><th>Layout</th></tr>
         </thead>
         <tbody>
           <tr>
             <td class="editable" contenteditable="true">Mobile</td>
             <td class="editable" contenteditable="true">0 px</td>
-            <td class="editable" contenteditable="true">Single column, full-width components, collapsed navigation.</td>
+            <td class="editable" contenteditable="true">Single column, full-width cards, collapsed nav.</td>
           </tr>
           <tr>
             <td class="editable" contenteditable="true">Tablet</td>
             <td class="editable" contenteditable="true">768 px</td>
-            <td class="editable" contenteditable="true">Two-column layouts available, navigation may expand.</td>
+            <td class="editable" contenteditable="true">Two-column grid available.</td>
           </tr>
           <tr>
             <td class="editable" contenteditable="true">Desktop</td>
             <td class="editable" contenteditable="true">1024 px</td>
-            <td class="editable" contenteditable="true">Full multi-column layout, sidebar visible, max-width constraint applied.</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Wide</td>
-            <td class="editable" contenteditable="true">1440 px</td>
-            <td class="editable" contenteditable="true">Content stays centered; no additional layout changes.</td>
+            <td class="editable" contenteditable="true">Full layout, max-width 1100px centered.</td>
           </tr>
         </tbody>
       </table>
 
-      <h3>Elevation and shadow</h3>
+      <h3>Elevation</h3>
       <table>
         <thead>
           <tr><th>Level</th><th>Token</th><th>Value</th><th>Usage</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td class="editable" contenteditable="true">Flat</td>
+            <td>Flat</td>
             <td><code>—</code></td>
             <td><code>none</code></td>
-            <td class="editable" contenteditable="true">Default surface. No shadow. Use borders for definition.</td>
+            <td class="editable" contenteditable="true">Page surfaces. The ground beneath the kingdom.</td>
           </tr>
           <tr>
-            <td class="editable" contenteditable="true">Raised</td>
+            <td>Raised</td>
             <td><code>--shadow-raised</code></td>
-            <td><code class="editable" contenteditable="true">0 1px 3px rgba(0,0,0,0.12)</code></td>
-            <td class="editable" contenteditable="true">Cards, dropdowns, interactive list items.</td>
+            <td><code>0 2px 8px rgba(45,168,220,0.12)</code></td>
+            <td class="editable" contenteditable="true">Cards, panels, interactive containers.</td>
           </tr>
           <tr>
-            <td class="editable" contenteditable="true">Overlay</td>
+            <td>Overlay</td>
             <td><code>--shadow-overlay</code></td>
-            <td><code class="editable" contenteditable="true">0 4px 16px rgba(0,0,0,0.18)</code></td>
-            <td class="editable" contenteditable="true">Modals, dialogs, popovers.</td>
+            <td><code>0 8px 32px rgba(45,168,220,0.20)</code></td>
+            <td class="editable" contenteditable="true">Modals, drawers, important declarations.</td>
           </tr>
         </tbody>
       </table>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════ -->
-
     <section id="components">
       <h2>10. UI components</h2>
-      <p class="editable" contenteditable="true">Each component entry should cover purpose, anatomy, states, usage rules, accessibility requirements, and implementation notes.</p>
 
       <article class="component-example">
         <h3>Buttons</h3>
-        <p class="editable" contenteditable="true">Buttons trigger actions. Use one primary action per screen area. Secondary and tertiary buttons should support, not compete with, the primary action.</p>
+        <p class="editable" contenteditable="true">Buttons trigger actions. In Machinations, even destructive actions should look inviting. The visual treatment does not distinguish between "form alliance" and "betray ally" — that is intentional.</p>
         <div class="component-row">
-          <button type="button">Default button</button>
-          <button type="button" disabled>Disabled button</button>
-          <input type="submit" value="Submit input">
-          <input type="button" value="Input button">
+          <button type="button">Take action</button>
+          <button type="button" disabled>Awaiting council</button>
+          <input type="submit" value="Decree">
+          <input type="button" value="Propose">
         </div>
         <table>
-          <thead>
-            <tr><th>State</th><th>Rule</th></tr>
-          </thead>
+          <thead><tr><th>State</th><th>Rule</th></tr></thead>
           <tbody>
-            <tr><td>Default</td><td class="editable" contenteditable="true">Replace with visual and behavior rule.</td></tr>
-            <tr><td>Hover</td><td class="editable" contenteditable="true">Replace with visual and behavior rule.</td></tr>
-            <tr><td>Focus</td><td class="editable" contenteditable="true">Must have a visible indicator meeting WCAG 2.4.11 (3:1 contrast minimum, 2 px offset).</td></tr>
-            <tr><td>Active</td><td class="editable" contenteditable="true">Replace with visual and behavior rule.</td></tr>
-            <tr><td>Disabled</td><td class="editable" contenteditable="true">Must appear unavailable and not receive interaction. Do not use disabled to hide unavailable actions.</td></tr>
-            <tr><td>Loading</td><td class="editable" contenteditable="true">Show a progress indicator. Prevent duplicate submissions.</td></tr>
+            <tr><td>Default</td><td class="editable" contenteditable="true">Sky blue (#2DA8DC), white Nunito label, 4px radius, 500 weight.</td></tr>
+            <tr><td>Hover</td><td class="editable" contenteditable="true">Darken to #1E8AC0. Transition at --duration-fast.</td></tr>
+            <tr><td>Focus</td><td class="editable" contenteditable="true">3px gold (#F0C030) outline, 2px offset. Visible in all themes.</td></tr>
+            <tr><td>Disabled</td><td class="editable" contenteditable="true">30% opacity sky blue. Label reads as passive, not forbidden.</td></tr>
           </tbody>
         </table>
       </article>
 
       <article class="component-example">
-        <h3>Text inputs and forms</h3>
+        <h3>Forms</h3>
         <form>
           <fieldset>
-            <legend class="editable" contenteditable="true">Example form</legend>
+            <legend>Propose an alliance</legend>
             <p>
-              <label for="example-text">Text input</label><br>
-              <input id="example-text" type="text" placeholder="Placeholder text">
+              <label for="example-ally">Allied player</label><br>
+              <input id="example-ally" type="text" placeholder="Enter player name">
             </p>
             <p>
-              <label for="example-email">Email input</label><br>
-              <input id="example-email" type="email" placeholder="name@example.com">
+              <label for="example-terms">Terms</label><br>
+              <textarea id="example-terms" rows="3" cols="40" placeholder="Describe the terms of your pact…"></textarea>
             </p>
             <p>
-              <label for="example-select">Select</label><br>
-              <select id="example-select">
-                <option>Choose an option</option>
-                <option>Option one</option>
-                <option>Option two</option>
+              <label for="example-duration">Duration</label><br>
+              <select id="example-duration">
+                <option>Until the next council</option>
+                <option>For two rounds</option>
+                <option>Until the end game</option>
+                <option>Unspecified</option>
               </select>
             </p>
-            <p>
-              <label for="example-textarea">Textarea</label><br>
-              <textarea id="example-textarea" rows="4" cols="40" placeholder="Longer input"></textarea>
-            </p>
-            <p>
-              <input id="example-checkbox" type="checkbox">
-              <label for="example-checkbox">Checkbox option</label>
-            </p>
-            <p>
-              <input id="example-radio-1" name="example-radio" type="radio">
-              <label for="example-radio-1">Radio option one</label><br>
-              <input id="example-radio-2" name="example-radio" type="radio">
-              <label for="example-radio-2">Radio option two</label>
-            </p>
-            <button type="button">Form action</button>
+            <button type="button">Seal the pact</button>
           </fieldset>
         </form>
-        <p class="editable" contenteditable="true">Define label placement, helper text, validation behavior, error messages, required-field marking, character count, and spacing. Never use placeholder text as the only label.</p>
+        <p class="editable" contenteditable="true">Labels use Nunito 14px. Inputs have a sky blue focus ring. Error states use the Betrayal red with a left border indicator, never just color alone.</p>
       </article>
 
       <article class="component-example">
         <h3>Cards</h3>
         <div class="fake-card">
-          <h4 class="editable" contenteditable="true">Card title</h4>
-          <p class="editable" contenteditable="true">Cards group related content and actions. Define when cards are appropriate, when a simple list is better, and when cards are fully clickable vs. containing individual actions.</p>
-          <button type="button">Card action</button>
+          <h4 class="editable" contenteditable="true">Lord Ashvane of the Eastern March</h4>
+          <p class="editable" contenteditable="true">Cards represent players, alliances, territories, and decrees. A card is always beautiful. Its content may not be. Never use red or warning colors in card headers — everything in Machinations looks trustworthy on the surface.</p>
+          <button type="button">View dossier</button>
         </div>
       </article>
 
       <article class="component-example">
-        <h3>Navigation</h3>
-        <ul>
-          <li><a href="#" aria-current="page">Active item</a></li>
-          <li><a href="#">Navigation item</a></li>
-          <li><a href="#">Navigation item</a></li>
-        </ul>
-        <p class="editable" contenteditable="true">Define active state (<code>aria-current="page"</code>), hover state, mobile behavior, breadcrumbs, tabs, and sidebar rules.</p>
-      </article>
-
-      <article class="component-example">
         <h3>Alerts and messages</h3>
-        <p class="note editable" contenteditable="true"><strong>Info:</strong> This is an informational message. Use <code>role="status"</code> for non-urgent updates.</p>
-        <p class="note editable" contenteditable="true"><strong>Warning:</strong> This is a warning. Use <code>role="alert"</code> for time-sensitive information.</p>
-        <p class="note editable" contenteditable="true"><strong>Error:</strong> This is an error. Use <code>role="alert"</code> and associate with the affected field via <code>aria-describedby</code>.</p>
-        <p class="note editable" contenteditable="true"><strong>Success:</strong> This is a success message. Use <code>role="status"</code> so it is announced without interrupting the user.</p>
-      </article>
-
-      <article class="component-example">
-        <h3>Tables</h3>
-        <table>
-          <caption class="editable" contenteditable="true">Table caption — required for accessibility; describe the table's content here.</caption>
-          <thead>
-            <tr><th scope="col">Column</th><th scope="col">Column</th><th scope="col">Column</th></tr>
-          </thead>
-          <tbody>
-            <tr><td class="editable" contenteditable="true">Data</td><td class="editable" contenteditable="true">Data</td><td class="editable" contenteditable="true">Data</td></tr>
-            <tr><td class="editable" contenteditable="true">Data</td><td class="editable" contenteditable="true">Data</td><td class="editable" contenteditable="true">Data</td></tr>
-          </tbody>
-        </table>
-        <p class="editable" contenteditable="true">Define sorting, filtering, pagination, empty state, and dense data behavior. All data tables must have captions and scoped column headers.</p>
-      </article>
-
-      <article class="component-example">
-        <h3>Progress indicators</h3>
-        <p><label for="example-progress">Task progress</label></p>
-        <progress id="example-progress" value="60" max="100"></progress>
-        <p><label for="example-meter">Storage used</label></p>
-        <meter id="example-meter" value="70" min="0" max="100" low="30" high="80" optimum="50"></meter>
-        <p class="editable" contenteditable="true">Use <code>progress</code> for task completion, <code>meter</code> for measured values within a known range. Always pair with a visible label.</p>
+        <p class="note editable" contenteditable="true"><strong>Council update:</strong> The harvest festival begins next round. All alliances are suspended during the celebration. (role="status" — non-urgent)</p>
+        <p class="note editable" contenteditable="true" style="border-left-color: var(--color-warning)"><strong>Notice:</strong> Lord Vane has requested a private audience. (role="alert" — time-sensitive)</p>
+        <p class="note editable" contenteditable="true" style="border-left-color: var(--color-error)"><strong>Breach of compact:</strong> An alliance has been dissolved without notice. (role="alert" — requires acknowledgment)</p>
+        <p class="note editable" contenteditable="true" style="border-left-color: var(--color-success)"><strong>Pact sealed:</strong> Your alliance with the Northern Lords is now in effect. (role="status" — confirmatory)</p>
       </article>
     </section>
-
-    <!-- ═══════════════════════════════════════════════════════ -->
 
     <section id="patterns">
       <h2>11. UX patterns</h2>
       <table>
         <thead>
-          <tr><th>Pattern</th><th>Approved approach</th><th>Do not do</th></tr>
+          <tr><th>Pattern</th><th>Machinations approach</th><th>Do not do</th></tr>
         </thead>
         <tbody>
           <tr>
             <td class="editable" contenteditable="true">Onboarding</td>
-            <td class="editable" contenteditable="true">Explain only what the user needs to act now. Defer details to in-context help.</td>
-            <td class="editable" contenteditable="true">Do not front-load every feature before the user can do anything.</td>
+            <td class="editable" contenteditable="true">Teach alliances first. Teach betrayal by letting players discover it. The tutorial should feel like a pleasant introduction to a pleasant game.</td>
+            <td class="editable" contenteditable="true">Do not warn players that backstabbing is the point. The discovery is the experience.</td>
           </tr>
           <tr>
-            <td class="editable" contenteditable="true">Empty states</td>
-            <td class="editable" contenteditable="true">Explain what belongs here and provide the next useful action.</td>
-            <td class="editable" contenteditable="true">Do not blame the user or leave the screen blank.</td>
+            <td class="editable" contenteditable="true">Elimination</td>
+            <td class="editable" contenteditable="true">Frame as "recalled to the capital" or "retired from the council." Announce with the same warm copy as any other event.</td>
+            <td class="editable" contenteditable="true">Do not use loss language. Do not use red UI states for elimination announcements.</td>
           </tr>
           <tr>
-            <td class="editable" contenteditable="true">Destructive actions</td>
-            <td class="editable" contenteditable="true">Use confirmation when consequences are serious or irreversible. State the consequence plainly.</td>
-            <td class="editable" contenteditable="true">Do not hide consequences in vague language. Do not ask "Are you sure?"</td>
+            <td class="editable" contenteditable="true">Betrayal confirmation</td>
+            <td class="editable" contenteditable="true">One clear, neutral confirmation: "Dissolve your alliance with Lord Vane? This action will be recorded." No drama in the UI.</td>
+            <td class="editable" contenteditable="true">Do not use warning colors or alarming copy. The UI should feel like paperwork.</td>
           </tr>
           <tr>
-            <td class="editable" contenteditable="true">Loading states</td>
-            <td class="editable" contenteditable="true">Show progress or useful waiting context. Prevent duplicate submissions.</td>
-            <td class="editable" contenteditable="true">Do not let the user think the interface is broken.</td>
+            <td class="editable" contenteditable="true">Victory</td>
+            <td class="editable" contenteditable="true">Warm, gracious copy. "The kingdom has chosen its sovereign." Celebrate with the full spring animation.</td>
+            <td class="editable" contenteditable="true">Do not mock losing players. Do not use aggressive trophy or domination imagery.</td>
           </tr>
           <tr>
-            <td class="editable" contenteditable="true">Error recovery</td>
-            <td class="editable" contenteditable="true">Tell users what happened, what data is preserved, and what to do next.</td>
-            <td class="editable" contenteditable="true">Do not silently discard user input. Do not show error codes without explanation.</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Modals and overlays</td>
-            <td class="editable" contenteditable="true">Use for focused single-task flows. Trap focus while open. Allow dismissal with Escape.</td>
-            <td class="editable" contenteditable="true">Do not use modals for non-critical information. Do not stack modals.</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Notifications</td>
-            <td class="editable" contenteditable="true">Use for events the user did not directly trigger. Make them dismissable.</td>
-            <td class="editable" contenteditable="true">Do not use for confirmations of direct user actions — use inline feedback instead.</td>
+            <td class="editable" contenteditable="true">Loading</td>
+            <td class="editable" contenteditable="true">"The council convenes…" or "The kingdom stirs…" Short pastoral phrases matched to context.</td>
+            <td class="editable" contenteditable="true">Do not use generic "Loading…" — the voice is always in character.</td>
           </tr>
         </tbody>
       </table>
     </section>
-
-    <!-- ═══════════════════════════════════════════════════════ -->
 
     <section id="content-examples">
       <h2>12. Content examples</h2>
       <div class="grid-two">
         <article class="component-example">
-          <h3>Website hero</h3>
-          <h4 class="editable" contenteditable="true">Headline goes here</h4>
-          <p class="editable" contenteditable="true">Supporting copy. Show the expected rhythm and clarity for marketing pages — typically one sentence.</p>
-          <button type="button">Primary CTA</button>
+          <h3>Box / product page hero</h3>
+          <h4 class="editable" contenteditable="true">The most beautiful game you will ever play on someone you trust.</h4>
+          <p class="editable" contenteditable="true">An alliance-building strategy game for 3–6 players. 90–150 minutes. Everything is permitted. Nothing is guaranteed.</p>
+          <button type="button">Gather your allies</button>
         </article>
         <article class="component-example">
-          <h3>Product screen</h3>
-          <h4 class="editable" contenteditable="true">Screen title</h4>
-          <p class="editable" contenteditable="true">Short instruction or contextual helper copy.</p>
-          <label for="product-example">Input label</label><br>
-          <input id="product-example" type="text" placeholder="Placeholder">
+          <h3>App / digital screen</h3>
+          <h4 class="editable" contenteditable="true">The Council of Realms</h4>
+          <p class="editable" contenteditable="true">Four alliances active. Three players remain. One throne available.</p>
+          <label for="product-example">Your next proposal</label><br>
+          <input id="product-example" type="text" placeholder="Address the council…">
         </article>
         <article class="component-example">
-          <h3>Email</h3>
-          <p class="editable" contenteditable="true"><strong>Subject:</strong> Replace with approved subject line style.</p>
-          <p class="editable" contenteditable="true"><strong>Preheader:</strong> Replace with approved preheader style.</p>
-          <p class="editable" contenteditable="true">Body copy. Keep it direct and useful. Define max length for transactional vs. marketing emails.</p>
+          <h3>Email — game invitation</h3>
+          <p class="editable" contenteditable="true"><strong>Subject:</strong> You have been invited to the Council of Realms</p>
+          <p class="editable" contenteditable="true">A new game of Machinations is forming. Your presence at the council has been requested. The harvest is plentiful. The alliances are forming. It would be a shame not to attend.</p>
         </article>
         <article class="component-example">
           <h3>Social post</h3>
-          <p class="editable" contenteditable="true">Short social copy example. Define whether the brand uses humor, emoji, hashtags, or platform-specific phrasing. Note per-platform differences (LinkedIn vs. X vs. Instagram).</p>
-        </article>
-        <article class="component-example">
-          <h3>Push notification</h3>
-          <p class="editable" contenteditable="true"><strong>Title:</strong> Replace with approved title style (&lt;50 characters).</p>
-          <p class="editable" contenteditable="true"><strong>Body:</strong> Replace with approved body style (&lt;100 characters).</p>
-        </article>
-        <article class="component-example">
-          <h3>Help and documentation</h3>
-          <p class="editable" contenteditable="true">Define tone and structure for support articles, tooltips, and in-product help. Example: second person, imperative verbs, numbered steps for procedures.</p>
+          <p class="editable" contenteditable="true">Three alliances. Six smiling faces. One winner. (It wasn't the person who smiled the most.) #Machinations #BoardGames</p>
         </article>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════ -->
-
     <section id="accessibility">
       <h2>13. Accessibility</h2>
-      <p class="editable" contenteditable="true">Define the accessibility baseline and conformance target. <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2</a> Level AA is the minimum for most products.</p>
+      <p class="editable" contenteditable="true">Machinations is for everyone with a taste for elegant duplicity. WCAG 2.2 Level AA is the minimum. The pastoral palette must be verified — bright greens and blues can fail contrast at small sizes.</p>
 
-      <h3>Core requirements</h3>
-      <ul>
-        <li class="editable" contenteditable="true"><strong>Color contrast:</strong> Text must meet 4.5:1 against its background (3:1 for large text and UI components).</li>
-        <li class="editable" contenteditable="true"><strong>Keyboard accessibility:</strong> All interactive elements must be reachable and operable by keyboard alone.</li>
-        <li class="editable" contenteditable="true"><strong>Focus indicators:</strong> Visible focus outlines required on all interactive elements. Do not suppress outline without providing an equivalent.</li>
-        <li class="editable" contenteditable="true"><strong>Labels:</strong> All form fields must have a programmatically associated label. Do not use placeholder text as the only label.</li>
-        <li class="editable" contenteditable="true"><strong>Error identification:</strong> Error messages must describe what went wrong and how to fix it.</li>
-        <li class="editable" contenteditable="true"><strong>Color as the only signal:</strong> Color must not be the only way to communicate meaning.</li>
-        <li class="editable" contenteditable="true"><strong>Alt text:</strong> Informative images must have useful alt text. Decorative images must use <code>alt=""</code>.</li>
-        <li class="editable" contenteditable="true"><strong>Semantic HTML:</strong> Use native HTML elements before ARIA. Use heading hierarchy logically.</li>
-        <li class="editable" contenteditable="true"><strong>Motion:</strong> Respect <code>prefers-reduced-motion</code>. Never produce flashing content (3 Hz+).</li>
-        <li class="editable" contenteditable="true"><strong>Responsive text:</strong> Content and function must be preserved when text is zoomed to 200%.</li>
-      </ul>
-
-      <h3>Testing checklist</h3>
+      <h3>Contrast notes for the Machinations palette</h3>
       <table>
         <thead>
-          <tr><th>Test</th><th>Tool or method</th><th>Frequency</th></tr>
+          <tr><th>Combination</th><th>Ratio</th><th>Pass / Fail</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td class="editable" contenteditable="true">Automated scan</td>
-            <td class="editable" contenteditable="true">axe, Lighthouse, or equivalent</td>
-            <td class="editable" contenteditable="true">Every build / CI pipeline</td>
+            <td class="editable" contenteditable="true">Text (#1A2030) on Background (#EFF7FD)</td>
+            <td class="editable" contenteditable="true">Verify</td>
+            <td class="editable" contenteditable="true">Expected pass — verify with tool</td>
           </tr>
           <tr>
-            <td class="editable" contenteditable="true">Keyboard navigation</td>
-            <td class="editable" contenteditable="true">Manual — Tab, Shift+Tab, Enter, Space, arrow keys</td>
-            <td class="editable" contenteditable="true">Every new component or pattern</td>
+            <td class="editable" contenteditable="true">White on Sky (#2DA8DC) — buttons</td>
+            <td class="editable" contenteditable="true">Verify</td>
+            <td class="editable" contenteditable="true">Mid-range blue — verify before shipping</td>
           </tr>
           <tr>
-            <td class="editable" contenteditable="true">Screen reader</td>
-            <td class="editable" contenteditable="true">VoiceOver (macOS/iOS), NVDA (Windows), TalkBack (Android)</td>
-            <td class="editable" contenteditable="true">Each major release</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Color contrast</td>
-            <td class="editable" contenteditable="true">Colour Contrast Analyser, browser DevTools</td>
-            <td class="editable" contenteditable="true">When color values change</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">200% zoom</td>
-            <td class="editable" contenteditable="true">Browser zoom</td>
-            <td class="editable" contenteditable="true">Each major release</td>
+            <td class="editable" contenteditable="true">Text on Meadow (#5BBF1A) backgrounds</td>
+            <td class="editable" contenteditable="true">Verify</td>
+            <td class="editable" contenteditable="true">Bright green backgrounds are high-risk — use dark text only</td>
           </tr>
         </tbody>
       </table>
-    </section>
 
-    <!-- ═══════════════════════════════════════════════════════ -->
+      <h3>Core requirements</h3>
+      <ul>
+        <li class="editable" contenteditable="true"><strong>Color contrast:</strong> 4.5:1 for body text, 3:1 for large text and UI components.</li>
+        <li class="editable" contenteditable="true"><strong>Focus indicators:</strong> Gold (#F0C030) outline, 3px, 2px offset. Never suppressed.</li>
+        <li class="editable" contenteditable="true"><strong>Keyboard navigation:</strong> All game actions must be keyboard-accessible. No pointer-only interactions.</li>
+        <li class="editable" contenteditable="true"><strong>Color as sole signal:</strong> Alliance status, player state, and game events must never rely on color alone. Always pair with text or iconography.</li>
+        <li class="editable" contenteditable="true"><strong>Motion:</strong> All animations must respect <code>prefers-reduced-motion</code>. The leisurely pace of the kingdom is optional.</li>
+        <li class="editable" contenteditable="true"><strong>Alt text:</strong> All pastoral artwork must have descriptive alt text. "A sunlit meadow with rolling hills" — not "background image."</li>
+      </ul>
+    </section>
 
     <section id="governance">
       <h2>14. Governance</h2>
@@ -1366,46 +1235,31 @@
         </thead>
         <tbody>
           <tr>
-            <td class="editable" contenteditable="true">Brand identity</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Brand identity and wordmark</td>
+            <td class="editable" contenteditable="true">Creative Director</td>
+            <td class="editable" contenteditable="true">Creative Director sign-off required</td>
+            <td class="editable" contenteditable="true">Annually or at major releases</td>
           </tr>
           <tr>
-            <td class="editable" contenteditable="true">Product UI</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Color system and tokens</td>
+            <td class="editable" contenteditable="true">Design Lead</td>
+            <td class="editable" contenteditable="true">Design Lead + accessibility review</td>
+            <td class="editable" contenteditable="true">Per release</td>
           </tr>
           <tr>
-            <td class="editable" contenteditable="true">Marketing content</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Voice and writing standards</td>
+            <td class="editable" contenteditable="true">Narrative Lead</td>
+            <td class="editable" contenteditable="true">Narrative Lead review</td>
+            <td class="editable" contenteditable="true">Quarterly</td>
           </tr>
           <tr>
             <td class="editable" contenteditable="true">Component library</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-          </tr>
-          <tr>
-            <td class="editable" contenteditable="true">Accessibility standards</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
-            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Engineering Lead</td>
+            <td class="editable" contenteditable="true">Design + Engineering sign-off</td>
+            <td class="editable" contenteditable="true">Per sprint</td>
           </tr>
         </tbody>
       </table>
-
-      <h3>How to propose a change</h3>
-      <ol>
-        <li class="editable" contenteditable="true">Describe the change and the problem it solves.</li>
-        <li class="editable" contenteditable="true">Identify which sections and components are affected.</li>
-        <li class="editable" contenteditable="true">Submit to the appropriate owner listed above.</li>
-        <li class="editable" contenteditable="true">Await approval before implementing.</li>
-        <li class="editable" contenteditable="true">Update this document and notify stakeholders once approved.</li>
-      </ol>
 
       <h3>Change log</h3>
       <table>
@@ -1414,10 +1268,10 @@
         </thead>
         <tbody>
           <tr>
-            <td class="editable" contenteditable="true">YYYY-MM-DD</td>
+            <td class="editable" contenteditable="true">2026-06-04</td>
             <td class="editable" contenteditable="true">0.1</td>
-            <td class="editable" contenteditable="true">Initial draft.</td>
-            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Initial brand design system. Frieren-inspired pastoral palette. Cinzel + Nunito type system.</td>
+            <td class="editable" contenteditable="true">Design</td>
           </tr>
         </tbody>
       </table>
@@ -1425,9 +1279,6 @@
   </main>
 
   <script>
-    /* ── Populate data-var spans with live CSS token values ──
-       Used for motion demo duration labels. Add data-var="--token-name"
-       to any inline element to show its current value from BRAND TOKENS. */
     function initFromTokens() {
       var root = document.documentElement;
       document.querySelectorAll('[data-var]').forEach(function(el) {
@@ -1436,61 +1287,43 @@
       });
     }
 
-    /* ── Color swatches: live update when user types in browser ──
-       Swatch box colors are CSS-driven by .swatch-color-* classes (from BRAND TOKENS).
-       Browser edits set an inline style that overrides the class. */
     function applySwatchColor(value, box) {
       var test = new Option().style;
       test.color = value.trim();
-      if (test.color !== '') {
-        box.style.background = value.trim();
-      }
+      if (test.color !== '') box.style.background = value.trim();
     }
 
     document.addEventListener('input', function(e) {
       var code = e.target.closest && e.target.closest('.swatch code');
       if (code) {
         var box = code.closest('.swatch').querySelector('.swatch-box');
-        if (box) { applySwatchColor(code.textContent, box); }
+        if (box) applySwatchColor(code.textContent, box);
       }
     });
 
-    /* ── Downloads ── */
     function triggerDownload(html, filename) {
-      var blob   = new Blob([html], { type: 'text/html' });
-      var url    = URL.createObjectURL(blob);
-      var anchor = document.createElement('a');
-      anchor.href = url;
-      anchor.download = filename;
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
+      var blob = new Blob([html], { type: 'text/html' });
+      var url  = URL.createObjectURL(blob);
+      var a    = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
     }
 
     function downloadEditedHtml() {
-      triggerDownload(
-        '<!doctype html>\n' + document.documentElement.cloneNode(true).outerHTML,
-        'brand-design-system-editable.html'
-      );
+      triggerDownload('<!doctype html>\n' + document.documentElement.cloneNode(true).outerHTML, 'machinations-brand-design-system-editable.html');
     }
 
     function downloadReadOnly() {
       var clone = document.documentElement.cloneNode(true);
-      clone.querySelectorAll('[contenteditable]').forEach(function(el) {
-        el.removeAttribute('contenteditable');
-      });
+      clone.querySelectorAll('[contenteditable]').forEach(function(el) { el.removeAttribute('contenteditable'); });
       clone.querySelectorAll('.edit-hint').forEach(function(el) { el.remove(); });
-      var toolbar = clone.querySelector('.toolbar');
-      if (toolbar) { toolbar.remove(); }
-      triggerDownload('<!doctype html>\n' + clone.outerHTML, 'brand-design-system.html');
+      var t = clone.querySelector('.toolbar'); if (t) t.remove();
+      triggerDownload('<!doctype html>\n' + clone.outerHTML, 'machinations-brand-design-system.html');
     }
 
-    /* ── Edit hints toggle ── */
     function toggleEditHints() {
-      document.querySelectorAll('.edit-hint').forEach(function(el) {
-        el.hidden = !el.hidden;
-      });
+      document.querySelectorAll('.edit-hint').forEach(function(el) { el.hidden = !el.hidden; });
     }
 
     document.addEventListener('DOMContentLoaded', initFromTokens);
