@@ -1,0 +1,1499 @@
+<!doctype html>
+<!--
+  ╔═══════════════════════════════════════════════════════════════════╗
+  ║  BRAND DESIGN SYSTEM TEMPLATE — AI Editing Guide                 ║
+  ╠═══════════════════════════════════════════════════════════════════╣
+  ║                                                                   ║
+  ║  Intended workflow:                                               ║
+  ║    1. An AI fills in this file based on a brand description.      ║
+  ║    2. The user opens it in a browser, reviews, and iterates.      ║
+  ║                                                                   ║
+  ║  STEP 1 — SET BRAND TOKENS  (do this first)                       ║
+  ║    Find the BRAND TOKENS block inside <style> below.              ║
+  ║    Update the CSS custom properties for colors, typefaces,        ║
+  ║    spacing, and motion. These drive all the live previews:        ║
+  ║      · Color swatches render from the color vars                  ║
+  ║      · Typography demo uses the font and size vars                ║
+  ║      · Spacing bars scale to the spacing vars                     ║
+  ║      · Motion demo speeds come from the duration vars             ║
+  ║    When you change a color var, also update the matching          ║
+  ║    <code> label in the color swatch so the label stays current.   ║
+  ║                                                                   ║
+  ║  STEP 2 — FILL IN CONTENT                                         ║
+  ║    Replace all placeholder text throughout the document.          ║
+  ║    Common patterns to search for:                                 ║
+  ║      · "Replace with"    · "YYYY-MM-DD"                           ║
+  ║      · "Example:"        · "Principle 1:"                         ║
+  ║    Leave all HTML structure, class names, and id attributes       ║
+  ║    unchanged. Only edit text inside elements.                     ║
+  ║                                                                   ║
+  ║  STEP 3 — APPLY VISUAL STYLE  (optional, separate pass)           ║
+  ║    The default CSS uses plain browser appearance by design.       ║
+  ║    To make the document look like the brand, replace the CSS      ║
+  ║    below the BRAND TOKENS block with brand CSS that consumes      ║
+  ║    the token variables defined in Step 1.                         ║
+  ║                                                                   ║
+  ║  BROWSER FEATURES                                                 ║
+  ║    · Click any field to edit it directly in the browser           ║
+  ║    · Typing a color value in a swatch updates its preview live    ║
+  ║    · Toolbar: Download (editable), Download (read-only), Print    ║
+  ╚═══════════════════════════════════════════════════════════════════╝
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A browser-editable Brand Design System template optimized for AI-assisted filling. Covers visual identity, color, typography, components, and governance.">
+  <title>Brand Design System Template</title>
+  <style>
+
+    /* ════════════════════════════════════════════════════════════════
+       BRAND TOKENS  ·  Edit this block to set the brand
+       All live previews in this document read from these variables.
+       ════════════════════════════════════════════════════════════════ */
+    :root {
+      /* Colors */
+      --color-primary:        #000000; /* main actions, active nav */
+      --color-secondary:      #666666; /* supporting elements */
+      --color-accent:         #0055cc; /* links, CTAs, interactive highlights */
+      --color-background:     #ffffff; /* page and surface backgrounds */
+      --color-surface-raised: #f5f5f5; /* elevated cards, modals, dropdowns */
+      --color-text:           #000000; /* default body text */
+      --color-text-muted:     #666666; /* captions, secondary labels, placeholders */
+      --color-success:        #1a7f37; /* positive feedback, completion states */
+      --color-warning:        #cc8800; /* caution, advisory states */
+      --color-error:          #cc0000; /* errors, destructive action warnings */
+
+      /* Typefaces */
+      --font-heading: system-ui, sans-serif;
+      --font-body:    system-ui, sans-serif;
+      --font-mono:    ui-monospace, monospace;
+
+      /* Type scale — px values for unambiguous sizing */
+      --font-size-display: 40px;
+      --font-size-h1:      32px;
+      --font-size-h2:      24px;
+      --font-size-h3:      19px;
+      --font-size-body:    16px;
+      --font-size-small:   14px;
+      --font-size-caption: 12px;
+
+      /* Spacing */
+      --space-2xs:  4px;
+      --space-xs:   8px;
+      --space-sm:  12px;
+      --space-md:  16px;
+      --space-lg:  24px;
+      --space-xl:  40px;
+      --space-2xl: 64px;
+
+      /* Motion */
+      --duration-fast:    100ms;
+      --duration-default: 250ms;
+      --duration-slow:    500ms;
+      --ease-default: ease-in-out;
+      --ease-enter:   ease-out;
+      --ease-exit:    ease-in;
+      --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Elevation */
+      --shadow-raised:  0 1px 3px rgba(0,0,0,0.12);
+      --shadow-overlay: 0 4px 16px rgba(0,0,0,0.18);
+    }
+    /* ════════════════════════════════════════════════════════════════
+       END BRAND TOKENS
+       ════════════════════════════════════════════════════════════════ */
+
+
+    /*
+      TEMPLATE STRUCTURE CSS
+      ──────────────────────
+      This section uses plain browser appearance intentionally.
+      Replace it with brand CSS in Step 3 of the AI Editing Guide.
+    */
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { color-scheme: light; }
+
+    body {
+      margin: 1em;
+      font: revert;
+      color: revert;
+      background: revert;
+    }
+
+    main { max-width: 1100px; }
+
+    nav ul { padding-left: 1.5em; }
+
+    section {
+      margin-top: 2em;
+      padding-top: 1em;
+      border-top: 1px solid ButtonBorder;
+      scroll-margin-top: 3.5em; /* offset for sticky toolbar */
+    }
+
+    fieldset { margin-bottom: 1em; }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1em 0;
+    }
+
+    th, td {
+      border: 1px solid ButtonBorder;
+      padding: 0.5em;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .editable { outline: 1px dotted transparent; }
+    .editable:focus {
+      outline: 2px dotted Highlight;
+      outline-offset: 2px;
+    }
+
+    .note {
+      border: 1px solid ButtonBorder;
+      padding: 1em;
+      margin: 1em 0;
+    }
+
+    /* ── Color swatches ── */
+    .swatch-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1em;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .swatch {
+      border: 1px solid ButtonBorder;
+      padding: 1em;
+      min-width: 180px;
+    }
+
+    .swatch-box {
+      width: 100%;
+      height: 4em;
+      border: 1px solid ButtonBorder;
+      margin-bottom: 0.5em;
+      background: Canvas; /* overridden by .swatch-color-* classes below */
+    }
+
+    /* Each swatch box reads its color from the brand token. When an AI
+       updates a color in the BRAND TOKENS block, the swatch updates
+       automatically. Browser editing sets an inline style that overrides. */
+    .swatch-color-primary        { background: var(--color-primary); }
+    .swatch-color-secondary      { background: var(--color-secondary); }
+    .swatch-color-accent         { background: var(--color-accent); }
+    .swatch-color-background     { background: var(--color-background); }
+    .swatch-color-success        { background: var(--color-success); }
+    .swatch-color-warning        { background: var(--color-warning); }
+    .swatch-color-error          { background: var(--color-error); }
+
+    /* ── Layout helpers ── */
+    .component-example {
+      border: 1px solid ButtonBorder;
+      padding: 1em;
+      margin: 1em 0;
+    }
+
+    .component-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1em;
+      align-items: center;
+      margin: 1em 0;
+    }
+
+    .placeholder-logo {
+      display: inline-block;
+      border: 1px solid ButtonBorder;
+      padding: 1em 2em;
+      font: revert;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    .fake-card {
+      border: 1px solid ButtonBorder;
+      padding: 1em;
+      max-width: 360px;
+      background: Canvas;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1em;
+    }
+
+    /* ── Toolbar ── */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      background: Canvas;
+      border-bottom: 1px solid ButtonBorder;
+      padding: 0.5em 0;
+      margin-bottom: 1em;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5em;
+    }
+
+    code, pre { font: revert; }
+
+    /* ── Typography demo
+       Uses brand token vars — updating BRAND TOKENS updates this preview. ── */
+    .type-sample { margin: 0.25em 0; }
+    .type-display {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-display);
+      font-weight: bold;
+      line-height: 1.1;
+    }
+    .type-h1 {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-h1);
+      font-weight: bold;
+    }
+    .type-h2 {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-h2);
+      font-weight: bold;
+    }
+    .type-h3 {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-h3);
+      font-weight: bold;
+    }
+    .type-body    { font-family: var(--font-body); font-size: var(--font-size-body); }
+    .type-small   { font-family: var(--font-body); font-size: var(--font-size-small); }
+    .type-caption { font-family: var(--font-body); font-size: var(--font-size-caption); }
+
+    /* ── Spacing visual
+       Bar widths read from brand spacing tokens. ── */
+    .spacing-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75em;
+      margin: 1em 0;
+    }
+    .spacing-item {
+      display: flex;
+      align-items: center;
+      gap: 1em;
+    }
+    .spacing-item code { min-width: 10em; }
+    .spacing-bar {
+      height: 1.5em;
+      background: ButtonBorder;
+      flex-shrink: 0;
+    }
+
+    /* ── Motion demo
+       Transition durations read from brand motion tokens. ── */
+    .motion-demo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2em;
+      margin: 1em 0;
+      align-items: flex-start;
+    }
+    .motion-demo-item { text-align: center; }
+    .motion-demo-box {
+      width: 3em;
+      height: 3em;
+      border: 1px solid ButtonBorder;
+      background: ButtonFace;
+      cursor: pointer;
+      transition-property: transform;
+      transition-duration: 0s;
+    }
+    .motion-demo-box:hover { transform: translateY(-0.75em); }
+    .motion-demo-box[data-duration="fast"]    { transition-duration: var(--duration-fast); }
+    .motion-demo-box[data-duration="default"] { transition-duration: var(--duration-default); }
+    .motion-demo-box[data-duration="slow"]    { transition-duration: var(--duration-slow); }
+
+    /* ── Icon grid ── */
+    .icon-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1em;
+      margin: 1em 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .icon-item {
+      border: 1px solid ButtonBorder;
+      padding: 0.75em;
+      text-align: center;
+      min-width: 5em;
+    }
+    .icon-item svg { display: block; margin: 0 auto 0.25em; }
+
+    /* ── Native controls ── */
+    button, input, select, textarea, meter, progress {
+      appearance: auto;
+      font: revert;
+      color: revert;
+      background: revert;
+      border: revert;
+      border-radius: revert;
+      padding: revert;
+    }
+
+    a { color: LinkText; text-decoration: underline; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion-demo-box { transition: none !important; }
+    }
+
+    @media print {
+      .toolbar { display: none; }
+      body { margin: 0.5in; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="toolbar" aria-label="Template actions">
+      <button type="button" onclick="downloadEditedHtml()">Download (editable)</button>
+      <button type="button" onclick="downloadReadOnly()">Download (read-only)</button>
+      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+      <button type="button" onclick="toggleEditHints()">Show/hide edit hints</button>
+    </div>
+
+    <header>
+      <h1 class="editable" contenteditable="true">Brand Design System</h1>
+      <p class="editable" contenteditable="true"><strong>Brand:</strong> Replace with brand name</p>
+      <p class="editable" contenteditable="true"><strong>Version:</strong> 0.1 &nbsp; <strong>Owner:</strong> Replace with owner &nbsp; <strong>Last updated:</strong> Replace with date</p>
+      <p class="editable" contenteditable="true">This document defines the approved visual, written, and interaction standards for branded content and product UI. It is a living reference for designers, developers, writers, marketers, and external partners.</p>
+    </header>
+
+    <aside class="note edit-hint">
+      <strong>How to use this template:</strong>
+      <ol>
+        <li>Click any field to edit it directly in the browser.</li>
+        <li>Type any hex or CSS color value into a swatch label — the preview updates live.</li>
+        <li>Use the toolbar to download an editable copy or a clean read-only version.</li>
+        <li>Replace the CSS below the <strong>BRAND TOKENS</strong> block when you are ready to apply your brand's visual style.</li>
+      </ol>
+    </aside>
+
+    <nav aria-label="Table of contents">
+      <h2>Contents</h2>
+      <ul>
+        <li><a href="#brand-foundation">1. Brand foundation</a></li>
+        <li><a href="#logo">2. Logo and identity</a></li>
+        <li><a href="#color">3. Color system</a></li>
+        <li><a href="#typography">4. Typography</a></li>
+        <li><a href="#iconography">5. Iconography</a></li>
+        <li><a href="#motion">6. Motion and animation</a></li>
+        <li><a href="#imagery">7. Imagery and photography</a></li>
+        <li><a href="#voice">8. Voice and writing</a></li>
+        <li><a href="#layout">9. Layout and spacing</a></li>
+        <li><a href="#components">10. UI components</a></li>
+        <li><a href="#patterns">11. UX patterns</a></li>
+        <li><a href="#content-examples">12. Content examples</a></li>
+        <li><a href="#accessibility">13. Accessibility</a></li>
+        <li><a href="#governance">14. Governance</a></li>
+      </ul>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="brand-foundation">
+      <h2>1. Brand foundation</h2>
+      <div class="grid-two">
+        <article>
+          <h3>Brand promise</h3>
+          <p class="editable" contenteditable="true">Write the central promise of the brand. What does the brand consistently help people do, feel, or achieve?</p>
+        </article>
+        <article>
+          <h3>Audience</h3>
+          <p class="editable" contenteditable="true">Describe the primary users, buyers, and stakeholders. Note any audiences deliberately excluded from the design target.</p>
+        </article>
+        <article>
+          <h3>Personality</h3>
+          <p class="editable" contenteditable="true">List 3–5 traits. Example: clear, practical, precise, warm, expert.</p>
+        </article>
+        <article>
+          <h3>Not this</h3>
+          <p class="editable" contenteditable="true">List traits the brand should avoid. Example: flashy, vague, childish, overly formal, aggressive.</p>
+        </article>
+        <article>
+          <h3>Mission</h3>
+          <p class="editable" contenteditable="true">State what the organization exists to do and why it matters. This is internal direction, not a tagline.</p>
+        </article>
+        <article>
+          <h3>Positioning</h3>
+          <p class="editable" contenteditable="true">Describe where the brand sits relative to alternatives. Who it is not for is as important as who it is for.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="logo">
+      <h2>2. Logo and identity</h2>
+
+      <div class="grid-two">
+        <div class="component-example">
+          <h3>Primary logo</h3>
+          <div class="placeholder-logo editable" contenteditable="true">LOGO PLACEHOLDER</div>
+          <p class="editable" contenteditable="true">Describe correct usage, clear space, minimum size, background rules, and alignment.</p>
+        </div>
+        <div class="component-example">
+          <h3>Logo on dark background</h3>
+          <div class="placeholder-logo editable" contenteditable="true" style="background:#222;color:#fff;border-color:#555;">LOGO ON DARK</div>
+          <p class="editable" contenteditable="true">Describe when and how to use the reversed or light-on-dark variant.</p>
+        </div>
+        <div class="component-example">
+          <h3>Symbol / mark only</h3>
+          <div class="placeholder-logo editable" contenteditable="true">MARK</div>
+          <p class="editable" contenteditable="true">Describe when the stand-alone mark may be used without the wordmark (app icons, favicons, small sizes).</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Approved use</th><th>Incorrect use</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable" contenteditable="true">Use the primary logo on light backgrounds.</td>
+            <td class="editable" contenteditable="true">Do not stretch, rotate, recolor, or add effects.</td>
+            <td class="editable" contenteditable="true">Replace with specific brand rules.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Use the reversed logo on dark or brand-color backgrounds.</td>
+            <td class="editable" contenteditable="true">Do not place on busy or low-contrast backgrounds.</td>
+            <td class="editable" contenteditable="true">Minimum clear space = X logo height on each side.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Use the symbol mark only when space is limited.</td>
+            <td class="editable" contenteditable="true">Do not use outdated or unapproved marks.</td>
+            <td class="editable" contenteditable="true">Link to asset downloads here.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="color">
+      <h2>3. Color system</h2>
+      <p class="editable" contenteditable="true">Define the approved palette and what each color is for. Swatch previews are driven by the <strong>BRAND TOKENS</strong> CSS block — update the variables there to change the colors here. Type any hex or CSS value directly into a swatch label to preview a color in the browser. Include contrast guidance for all text-on-background combinations.</p>
+
+      <ul class="swatch-list" aria-label="Color palette">
+        <li class="swatch">
+          <div class="swatch-box swatch-color-primary" role="img" aria-label="Primary color preview"></div>
+          <strong class="editable" contenteditable="true">Primary</strong><br>
+          <code class="editable" contenteditable="true">#000000</code><br>
+          <span class="editable" contenteditable="true">Primary actions, active navigation, key brand moments.</span>
+        </li>
+        <li class="swatch">
+          <div class="swatch-box swatch-color-secondary" role="img" aria-label="Secondary color preview"></div>
+          <strong class="editable" contenteditable="true">Secondary</strong><br>
+          <code class="editable" contenteditable="true">#666666</code><br>
+          <span class="editable" contenteditable="true">Supporting elements and secondary emphasis.</span>
+        </li>
+        <li class="swatch">
+          <div class="swatch-box swatch-color-accent" role="img" aria-label="Accent color preview"></div>
+          <strong class="editable" contenteditable="true">Accent</strong><br>
+          <code class="editable" contenteditable="true">#0055cc</code><br>
+          <span class="editable" contenteditable="true">Links, CTAs, highlights that contrast with primary.</span>
+        </li>
+        <li class="swatch">
+          <div class="swatch-box swatch-color-background" role="img" aria-label="Background color preview"></div>
+          <strong class="editable" contenteditable="true">Background</strong><br>
+          <code class="editable" contenteditable="true">#ffffff</code><br>
+          <span class="editable" contenteditable="true">Page and surface backgrounds.</span>
+        </li>
+        <li class="swatch">
+          <div class="swatch-box swatch-color-success" role="img" aria-label="Success color preview"></div>
+          <strong class="editable" contenteditable="true">Success</strong><br>
+          <code class="editable" contenteditable="true">#1a7f37</code><br>
+          <span class="editable" contenteditable="true">Positive feedback, confirmation, and completion states.</span>
+        </li>
+        <li class="swatch">
+          <div class="swatch-box swatch-color-warning" role="img" aria-label="Warning color preview"></div>
+          <strong class="editable" contenteditable="true">Warning</strong><br>
+          <code class="editable" contenteditable="true">#cc8800</code><br>
+          <span class="editable" contenteditable="true">Caution, non-critical alerts, advisory states.</span>
+        </li>
+        <li class="swatch">
+          <div class="swatch-box swatch-color-error" role="img" aria-label="Error color preview"></div>
+          <strong class="editable" contenteditable="true">Error</strong><br>
+          <code class="editable" contenteditable="true">#cc0000</code><br>
+          <span class="editable" contenteditable="true">Failure, destructive action warnings, validation errors.</span>
+        </li>
+      </ul>
+
+      <h3>Design tokens</h3>
+      <table>
+        <thead>
+          <tr><th>Token</th><th>Value</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>--color-primary</code></td>
+            <td><code class="editable" contenteditable="true">#000000</code></td>
+            <td class="editable" contenteditable="true">Primary buttons, active navigation, key highlights.</td>
+          </tr>
+          <tr>
+            <td><code>--color-secondary</code></td>
+            <td><code class="editable" contenteditable="true">#666666</code></td>
+            <td class="editable" contenteditable="true">Supporting elements.</td>
+          </tr>
+          <tr>
+            <td><code>--color-accent</code></td>
+            <td><code class="editable" contenteditable="true">#0055cc</code></td>
+            <td class="editable" contenteditable="true">Links, CTAs, interactive highlights.</td>
+          </tr>
+          <tr>
+            <td><code>--color-background</code></td>
+            <td><code class="editable" contenteditable="true">#ffffff</code></td>
+            <td class="editable" contenteditable="true">Page, card, and panel backgrounds.</td>
+          </tr>
+          <tr>
+            <td><code>--color-surface-raised</code></td>
+            <td><code class="editable" contenteditable="true">#f5f5f5</code></td>
+            <td class="editable" contenteditable="true">Elevated cards, modals, dropdowns.</td>
+          </tr>
+          <tr>
+            <td><code>--color-text</code></td>
+            <td><code class="editable" contenteditable="true">#000000</code></td>
+            <td class="editable" contenteditable="true">Default body text.</td>
+          </tr>
+          <tr>
+            <td><code>--color-text-muted</code></td>
+            <td><code class="editable" contenteditable="true">#666666</code></td>
+            <td class="editable" contenteditable="true">Secondary labels, captions, placeholder text.</td>
+          </tr>
+          <tr>
+            <td><code>--color-success</code></td>
+            <td><code class="editable" contenteditable="true">#1a7f37</code></td>
+            <td class="editable" contenteditable="true">Success states.</td>
+          </tr>
+          <tr>
+            <td><code>--color-warning</code></td>
+            <td><code class="editable" contenteditable="true">#cc8800</code></td>
+            <td class="editable" contenteditable="true">Warning states.</td>
+          </tr>
+          <tr>
+            <td><code>--color-error</code></td>
+            <td><code class="editable" contenteditable="true">#cc0000</code></td>
+            <td class="editable" contenteditable="true">Error and destructive states.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="typography">
+      <h2>4. Typography</h2>
+      <p class="editable" contenteditable="true">Define typefaces, fallback fonts, size scale, weights, line heights, and usage rules. The preview below reads from <strong>BRAND TOKENS</strong> — update <code>--font-heading</code>, <code>--font-body</code>, and the <code>--font-size-*</code> variables to see the effect.</p>
+
+      <div class="component-example">
+        <h3>Type scale preview</h3>
+        <!-- These paragraphs use .type-* classes that reference brand token vars.
+             This keeps the document heading outline clean while showing the type scale. -->
+        <p class="type-sample type-display editable" contenteditable="true">Display — Hero headline</p>
+        <p class="type-sample type-h1 editable" contenteditable="true">Heading 1 — Page title</p>
+        <p class="type-sample type-h2 editable" contenteditable="true">Heading 2 — Section header</p>
+        <p class="type-sample type-h3 editable" contenteditable="true">Heading 3 — Subsection header</p>
+        <p class="type-sample type-body editable" contenteditable="true">Body — Default paragraph text. Replace with the preferred length, tone, and reading density for the brand.</p>
+        <p class="type-sample type-small editable" contenteditable="true">Small — Secondary copy, helper text, metadata.</p>
+        <p class="type-sample type-caption editable" contenteditable="true">Caption — Image captions, legal text, fine print.</p>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Style</th><th>Token</th><th>Typeface</th><th>Size</th><th>Weight</th><th>Line height</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Display</td>
+            <td><code>--font-size-display</code></td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Hero sections, campaign pages.</td>
+          </tr>
+          <tr>
+            <td>Heading 1</td>
+            <td><code>--font-size-h1</code></td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Page-level titles.</td>
+          </tr>
+          <tr>
+            <td>Heading 2</td>
+            <td><code>--font-size-h2</code></td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Section headers.</td>
+          </tr>
+          <tr>
+            <td>Heading 3</td>
+            <td><code>--font-size-h3</code></td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Subsection labels and card headers.</td>
+          </tr>
+          <tr>
+            <td>Body</td>
+            <td><code>--font-size-body</code></td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Default content and product UI text.</td>
+          </tr>
+          <tr>
+            <td>Small</td>
+            <td><code>--font-size-small</code></td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Form labels, tabs, buttons, navigation.</td>
+          </tr>
+          <tr>
+            <td>Caption</td>
+            <td><code>--font-size-caption</code></td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Captions, metadata, legal copy, fine print.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="iconography">
+      <h2>5. Iconography</h2>
+      <p class="editable" contenteditable="true">Define the approved icon library or custom set, sizing rules, stroke weights, and accessibility requirements. Icons used without visible text labels must have an accessible name via <code>aria-label</code> or a visually hidden element.</p>
+
+      <h3>Size scale</h3>
+      <table>
+        <thead>
+          <tr><th>Size</th><th>Dimensions</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable" contenteditable="true">Small</td>
+            <td class="editable" contenteditable="true">16×16 px</td>
+            <td class="editable" contenteditable="true">Inline with dense text, table rows, compact UI.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Default</td>
+            <td class="editable" contenteditable="true">24×24 px</td>
+            <td class="editable" contenteditable="true">Standard buttons, navigation, form controls.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Large</td>
+            <td class="editable" contenteditable="true">32×32 px</td>
+            <td class="editable" contenteditable="true">Empty states, feature illustrations, hero sections.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Example icons</h3>
+      <ul class="icon-grid" aria-label="Example icon set">
+        <li class="icon-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <small class="editable" contenteditable="true">Info</small>
+        </li>
+        <li class="icon-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <small class="editable" contenteditable="true">Check</small>
+        </li>
+        <li class="icon-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <small class="editable" contenteditable="true">Close</small>
+        </li>
+        <li class="icon-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <small class="editable" contenteditable="true">Search</small>
+        </li>
+        <li class="icon-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <small class="editable" contenteditable="true">User</small>
+        </li>
+        <li class="icon-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+          <small class="editable" contenteditable="true">Delete</small>
+        </li>
+        <li class="icon-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <small class="editable" contenteditable="true">Edit</small>
+        </li>
+        <li class="icon-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <small class="editable" contenteditable="true">Download</small>
+        </li>
+      </ul>
+
+      <h3>Usage rules</h3>
+      <table>
+        <thead>
+          <tr><th>Rule</th><th>Details</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable" contenteditable="true">Accessibility</td>
+            <td class="editable" contenteditable="true">Icons without visible text labels must have <code>aria-label</code> or <code>title</code>. Purely decorative icons must have <code>aria-hidden="true"</code>.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Color</td>
+            <td class="editable" contenteditable="true">Icons must meet the same contrast requirements as text (3:1 against adjacent color for UI components). Do not use color alone to communicate meaning.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Stroke weight</td>
+            <td class="editable" contenteditable="true">Replace with the approved stroke width for your icon set.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Touch targets</td>
+            <td class="editable" contenteditable="true">Icon-only interactive elements must have a minimum touch target of 44×44 px (WCAG 2.5.5).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="motion">
+      <h2>6. Motion and animation</h2>
+      <p class="editable" contenteditable="true">Define easing curves, duration scale, and the rules for when and how animation is used. All motion must respect <code>prefers-reduced-motion</code> — provide static or instant alternatives for users who opt out.</p>
+
+      <h3>Duration scale</h3>
+      <p>Hover each box to preview the speed. Durations read from <strong>BRAND TOKENS</strong>.</p>
+      <div class="motion-demo">
+        <div class="motion-demo-item">
+          <div class="motion-demo-box" data-duration="fast" aria-label="Fast transition preview"></div>
+          <small>Fast — <span data-var="--duration-fast">100ms</span></small>
+          <p><em class="editable" contenteditable="true">Tooltips, hover states, focus rings.</em></p>
+        </div>
+        <div class="motion-demo-item">
+          <div class="motion-demo-box" data-duration="default" aria-label="Default transition preview"></div>
+          <small>Default — <span data-var="--duration-default">250ms</span></small>
+          <p><em class="editable" contenteditable="true">Menus, dropdowns, modal entrances.</em></p>
+        </div>
+        <div class="motion-demo-item">
+          <div class="motion-demo-box" data-duration="slow" aria-label="Slow transition preview"></div>
+          <small>Slow — <span data-var="--duration-slow">500ms</span></small>
+          <p><em class="editable" contenteditable="true">Page transitions, complex state changes.</em></p>
+        </div>
+      </div>
+
+      <h3>Easing tokens</h3>
+      <table>
+        <thead>
+          <tr><th>Token</th><th>Value</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>--ease-default</code></td>
+            <td><code class="editable" contenteditable="true">ease-in-out</code></td>
+            <td class="editable" contenteditable="true">General UI transitions where both entry and exit should feel smooth.</td>
+          </tr>
+          <tr>
+            <td><code>--ease-enter</code></td>
+            <td><code class="editable" contenteditable="true">ease-out</code></td>
+            <td class="editable" contenteditable="true">Elements entering the screen — modals, menus, toasts.</td>
+          </tr>
+          <tr>
+            <td><code>--ease-exit</code></td>
+            <td><code class="editable" contenteditable="true">ease-in</code></td>
+            <td class="editable" contenteditable="true">Elements leaving the screen.</td>
+          </tr>
+          <tr>
+            <td><code>--ease-spring</code></td>
+            <td><code class="editable" contenteditable="true">cubic-bezier(0.34, 1.56, 0.64, 1)</code></td>
+            <td class="editable" contenteditable="true">Playful, bouncy entrance — use sparingly.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Motion principles</h3>
+      <table>
+        <thead>
+          <tr><th>Principle</th><th>Guideline</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable" contenteditable="true">Purposeful</td>
+            <td class="editable" contenteditable="true">Every animation must serve a function — communicate state, guide attention, or provide feedback. Decorative motion is discouraged.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Reduced motion</td>
+            <td class="editable" contenteditable="true">All animations must degrade gracefully when <code>prefers-reduced-motion: reduce</code> is active.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Duration</td>
+            <td class="editable" contenteditable="true">Prefer short durations. Animations longer than 400 ms feel slow in UI contexts.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Flashing</td>
+            <td class="editable" contenteditable="true">Never produce content that flashes more than 3 times per second (WCAG 2.3.1).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="imagery">
+      <h2>7. Imagery and photography</h2>
+      <p class="editable" contenteditable="true">Define the approved visual style for photography, illustration, and other media. Imagery should reinforce brand personality and follow accessibility requirements.</p>
+
+      <div class="grid-two">
+        <article>
+          <h3>Photography style</h3>
+          <p class="editable" contenteditable="true">Describe the approved photographic style. Example: natural light preferred, authentic candid moments, diverse and representative subjects, avoid staged stock-photo clichés.</p>
+        </article>
+        <article>
+          <h3>What to avoid</h3>
+          <p class="editable" contenteditable="true">List what the brand does not use in imagery. Example: no heavy filters, no staged poses, no imagery that lacks diversity, no images that conflict with brand values.</p>
+        </article>
+        <article>
+          <h3>Illustration style</h3>
+          <p class="editable" contenteditable="true">Describe the approved illustration approach. Example: flat geometric style, consistent stroke weight, uses brand palette only, no gradients except on approved elements.</p>
+        </article>
+        <article>
+          <h3>Icon vs. illustration</h3>
+          <p class="editable" contenteditable="true">Define when to use an icon versus an illustration. Example: icons for UI actions, illustrations for empty states and onboarding.</p>
+        </article>
+      </div>
+
+      <h3>Accessibility requirements for imagery</h3>
+      <table>
+        <thead>
+          <tr><th>Type</th><th>Requirement</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable" contenteditable="true">Informative images</td>
+            <td class="editable" contenteditable="true">Must have descriptive alt text that conveys the same information as the image.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Decorative images</td>
+            <td class="editable" contenteditable="true">Must use <code>alt=""</code> (empty string) so screen readers skip them.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Text in images</td>
+            <td class="editable" contenteditable="true">Avoid. If necessary, include the full text in alt and ensure 4.5:1 contrast within the image.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Complex images</td>
+            <td class="editable" contenteditable="true">Charts, infographics, and diagrams must have a long description or an accessible data table alternative.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="voice">
+      <h2>8. Voice and writing</h2>
+      <div class="grid-two">
+        <article>
+          <h3>Voice principles</h3>
+          <ul>
+            <li class="editable" contenteditable="true">Principle 1: Replace with rule.</li>
+            <li class="editable" contenteditable="true">Principle 2: Replace with rule.</li>
+            <li class="editable" contenteditable="true">Principle 3: Replace with rule.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Word choices</h3>
+          <table>
+            <thead>
+              <tr><th>Use</th><th>Avoid</th><th>Reason</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="editable" contenteditable="true">Clear product terms</td>
+                <td class="editable" contenteditable="true">Internal jargon or code names</td>
+                <td class="editable" contenteditable="true">Replace with reason.</td>
+              </tr>
+              <tr>
+                <td class="editable" contenteditable="true">Specific user actions</td>
+                <td class="editable" contenteditable="true">Vague marketing language</td>
+                <td class="editable" contenteditable="true">Replace with reason.</td>
+              </tr>
+              <tr>
+                <td class="editable" contenteditable="true">Active voice</td>
+                <td class="editable" contenteditable="true">Passive constructions</td>
+                <td class="editable" contenteditable="true">Clearer and more direct.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <div class="component-example">
+        <h3>Microcopy examples</h3>
+        <table>
+          <thead>
+            <tr><th>Context</th><th>Approved copy</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Error</td>
+              <td class="editable" contenteditable="true">Something went wrong. Try again, or contact support if the problem continues.</td>
+              <td class="editable" contenteditable="true">Never blame the user. Always offer a next step.</td>
+            </tr>
+            <tr>
+              <td>Empty state</td>
+              <td class="editable" contenteditable="true">No projects yet. Create your first project to begin.</td>
+              <td class="editable" contenteditable="true">Explain what belongs here and provide a clear action.</td>
+            </tr>
+            <tr>
+              <td>Success</td>
+              <td class="editable" contenteditable="true">Saved.</td>
+              <td class="editable" contenteditable="true">Short and confirming. Avoid exclamation marks.</td>
+            </tr>
+            <tr>
+              <td>Destructive confirmation</td>
+              <td class="editable" contenteditable="true">Delete this project? This cannot be undone.</td>
+              <td class="editable" contenteditable="true">State the consequence plainly. Avoid vague language.</td>
+            </tr>
+            <tr>
+              <td>Loading</td>
+              <td class="editable" contenteditable="true">Loading…</td>
+              <td class="editable" contenteditable="true">Keep it simple. Add estimated time if available.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="layout">
+      <h2>9. Layout and spacing</h2>
+      <p class="editable" contenteditable="true">Define grid, spacing, breakpoints, page width, and responsive behavior. Bar widths below read from <strong>BRAND TOKENS</strong> — update the <code>--space-*</code> variables to see them scale.</p>
+
+      <h3>Spacing scale</h3>
+      <div class="spacing-visual" aria-label="Spacing scale preview">
+        <div class="spacing-item">
+          <code>--space-2xs</code>
+          <div class="spacing-bar" style="width: var(--space-2xs);" title="--space-2xs"></div>
+          <span class="editable" contenteditable="true">Hairline gaps, icon padding.</span>
+        </div>
+        <div class="spacing-item">
+          <code>--space-xs</code>
+          <div class="spacing-bar" style="width: var(--space-xs);" title="--space-xs"></div>
+          <span class="editable" contenteditable="true">Tight inline spacing, dense list items.</span>
+        </div>
+        <div class="spacing-item">
+          <code>--space-sm</code>
+          <div class="spacing-bar" style="width: var(--space-sm);" title="--space-sm"></div>
+          <span class="editable" contenteditable="true">Compact components, small button padding.</span>
+        </div>
+        <div class="spacing-item">
+          <code>--space-md</code>
+          <div class="spacing-bar" style="width: var(--space-md);" title="--space-md"></div>
+          <span class="editable" contenteditable="true">Default component padding and stack spacing.</span>
+        </div>
+        <div class="spacing-item">
+          <code>--space-lg</code>
+          <div class="spacing-bar" style="width: var(--space-lg);" title="--space-lg"></div>
+          <span class="editable" contenteditable="true">Card padding, form group spacing.</span>
+        </div>
+        <div class="spacing-item">
+          <code>--space-xl</code>
+          <div class="spacing-bar" style="width: var(--space-xl);" title="--space-xl"></div>
+          <span class="editable" contenteditable="true">Section separators, major layout gaps.</span>
+        </div>
+        <div class="spacing-item">
+          <code>--space-2xl</code>
+          <div class="spacing-bar" style="width: var(--space-2xl);" title="--space-2xl"></div>
+          <span class="editable" contenteditable="true">Page-level section breaks, hero padding.</span>
+        </div>
+      </div>
+
+      <h3>Breakpoints</h3>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Min width</th><th>Layout behavior</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable" contenteditable="true">Mobile</td>
+            <td class="editable" contenteditable="true">0 px</td>
+            <td class="editable" contenteditable="true">Single column, full-width components, collapsed navigation.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Tablet</td>
+            <td class="editable" contenteditable="true">768 px</td>
+            <td class="editable" contenteditable="true">Two-column layouts available, navigation may expand.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Desktop</td>
+            <td class="editable" contenteditable="true">1024 px</td>
+            <td class="editable" contenteditable="true">Full multi-column layout, sidebar visible, max-width constraint applied.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Wide</td>
+            <td class="editable" contenteditable="true">1440 px</td>
+            <td class="editable" contenteditable="true">Content stays centered; no additional layout changes.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Elevation and shadow</h3>
+      <table>
+        <thead>
+          <tr><th>Level</th><th>Token</th><th>Value</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable" contenteditable="true">Flat</td>
+            <td><code>—</code></td>
+            <td><code>none</code></td>
+            <td class="editable" contenteditable="true">Default surface. No shadow. Use borders for definition.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Raised</td>
+            <td><code>--shadow-raised</code></td>
+            <td><code class="editable" contenteditable="true">0 1px 3px rgba(0,0,0,0.12)</code></td>
+            <td class="editable" contenteditable="true">Cards, dropdowns, interactive list items.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Overlay</td>
+            <td><code>--shadow-overlay</code></td>
+            <td><code class="editable" contenteditable="true">0 4px 16px rgba(0,0,0,0.18)</code></td>
+            <td class="editable" contenteditable="true">Modals, dialogs, popovers.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="components">
+      <h2>10. UI components</h2>
+      <p class="editable" contenteditable="true">Each component entry should cover purpose, anatomy, states, usage rules, accessibility requirements, and implementation notes.</p>
+
+      <article class="component-example">
+        <h3>Buttons</h3>
+        <p class="editable" contenteditable="true">Buttons trigger actions. Use one primary action per screen area. Secondary and tertiary buttons should support, not compete with, the primary action.</p>
+        <div class="component-row">
+          <button type="button">Default button</button>
+          <button type="button" disabled>Disabled button</button>
+          <input type="submit" value="Submit input">
+          <input type="button" value="Input button">
+        </div>
+        <table>
+          <thead>
+            <tr><th>State</th><th>Rule</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Default</td><td class="editable" contenteditable="true">Replace with visual and behavior rule.</td></tr>
+            <tr><td>Hover</td><td class="editable" contenteditable="true">Replace with visual and behavior rule.</td></tr>
+            <tr><td>Focus</td><td class="editable" contenteditable="true">Must have a visible indicator meeting WCAG 2.4.11 (3:1 contrast minimum, 2 px offset).</td></tr>
+            <tr><td>Active</td><td class="editable" contenteditable="true">Replace with visual and behavior rule.</td></tr>
+            <tr><td>Disabled</td><td class="editable" contenteditable="true">Must appear unavailable and not receive interaction. Do not use disabled to hide unavailable actions.</td></tr>
+            <tr><td>Loading</td><td class="editable" contenteditable="true">Show a progress indicator. Prevent duplicate submissions.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="component-example">
+        <h3>Text inputs and forms</h3>
+        <form>
+          <fieldset>
+            <legend class="editable" contenteditable="true">Example form</legend>
+            <p>
+              <label for="example-text">Text input</label><br>
+              <input id="example-text" type="text" placeholder="Placeholder text">
+            </p>
+            <p>
+              <label for="example-email">Email input</label><br>
+              <input id="example-email" type="email" placeholder="name@example.com">
+            </p>
+            <p>
+              <label for="example-select">Select</label><br>
+              <select id="example-select">
+                <option>Choose an option</option>
+                <option>Option one</option>
+                <option>Option two</option>
+              </select>
+            </p>
+            <p>
+              <label for="example-textarea">Textarea</label><br>
+              <textarea id="example-textarea" rows="4" cols="40" placeholder="Longer input"></textarea>
+            </p>
+            <p>
+              <input id="example-checkbox" type="checkbox">
+              <label for="example-checkbox">Checkbox option</label>
+            </p>
+            <p>
+              <input id="example-radio-1" name="example-radio" type="radio">
+              <label for="example-radio-1">Radio option one</label><br>
+              <input id="example-radio-2" name="example-radio" type="radio">
+              <label for="example-radio-2">Radio option two</label>
+            </p>
+            <button type="button">Form action</button>
+          </fieldset>
+        </form>
+        <p class="editable" contenteditable="true">Define label placement, helper text, validation behavior, error messages, required-field marking, character count, and spacing. Never use placeholder text as the only label.</p>
+      </article>
+
+      <article class="component-example">
+        <h3>Cards</h3>
+        <div class="fake-card">
+          <h4 class="editable" contenteditable="true">Card title</h4>
+          <p class="editable" contenteditable="true">Cards group related content and actions. Define when cards are appropriate, when a simple list is better, and when cards are fully clickable vs. containing individual actions.</p>
+          <button type="button">Card action</button>
+        </div>
+      </article>
+
+      <article class="component-example">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="#" aria-current="page">Active item</a></li>
+          <li><a href="#">Navigation item</a></li>
+          <li><a href="#">Navigation item</a></li>
+        </ul>
+        <p class="editable" contenteditable="true">Define active state (<code>aria-current="page"</code>), hover state, mobile behavior, breadcrumbs, tabs, and sidebar rules.</p>
+      </article>
+
+      <article class="component-example">
+        <h3>Alerts and messages</h3>
+        <p class="note editable" contenteditable="true"><strong>Info:</strong> This is an informational message. Use <code>role="status"</code> for non-urgent updates.</p>
+        <p class="note editable" contenteditable="true"><strong>Warning:</strong> This is a warning. Use <code>role="alert"</code> for time-sensitive information.</p>
+        <p class="note editable" contenteditable="true"><strong>Error:</strong> This is an error. Use <code>role="alert"</code> and associate with the affected field via <code>aria-describedby</code>.</p>
+        <p class="note editable" contenteditable="true"><strong>Success:</strong> This is a success message. Use <code>role="status"</code> so it is announced without interrupting the user.</p>
+      </article>
+
+      <article class="component-example">
+        <h3>Tables</h3>
+        <table>
+          <caption class="editable" contenteditable="true">Table caption — required for accessibility; describe the table's content here.</caption>
+          <thead>
+            <tr><th scope="col">Column</th><th scope="col">Column</th><th scope="col">Column</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="editable" contenteditable="true">Data</td><td class="editable" contenteditable="true">Data</td><td class="editable" contenteditable="true">Data</td></tr>
+            <tr><td class="editable" contenteditable="true">Data</td><td class="editable" contenteditable="true">Data</td><td class="editable" contenteditable="true">Data</td></tr>
+          </tbody>
+        </table>
+        <p class="editable" contenteditable="true">Define sorting, filtering, pagination, empty state, and dense data behavior. All data tables must have captions and scoped column headers.</p>
+      </article>
+
+      <article class="component-example">
+        <h3>Progress indicators</h3>
+        <p><label for="example-progress">Task progress</label></p>
+        <progress id="example-progress" value="60" max="100"></progress>
+        <p><label for="example-meter">Storage used</label></p>
+        <meter id="example-meter" value="70" min="0" max="100" low="30" high="80" optimum="50"></meter>
+        <p class="editable" contenteditable="true">Use <code>progress</code> for task completion, <code>meter</code> for measured values within a known range. Always pair with a visible label.</p>
+      </article>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="patterns">
+      <h2>11. UX patterns</h2>
+      <table>
+        <thead>
+          <tr><th>Pattern</th><th>Approved approach</th><th>Do not do</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable" contenteditable="true">Onboarding</td>
+            <td class="editable" contenteditable="true">Explain only what the user needs to act now. Defer details to in-context help.</td>
+            <td class="editable" contenteditable="true">Do not front-load every feature before the user can do anything.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Empty states</td>
+            <td class="editable" contenteditable="true">Explain what belongs here and provide the next useful action.</td>
+            <td class="editable" contenteditable="true">Do not blame the user or leave the screen blank.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Destructive actions</td>
+            <td class="editable" contenteditable="true">Use confirmation when consequences are serious or irreversible. State the consequence plainly.</td>
+            <td class="editable" contenteditable="true">Do not hide consequences in vague language. Do not ask "Are you sure?"</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Loading states</td>
+            <td class="editable" contenteditable="true">Show progress or useful waiting context. Prevent duplicate submissions.</td>
+            <td class="editable" contenteditable="true">Do not let the user think the interface is broken.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Error recovery</td>
+            <td class="editable" contenteditable="true">Tell users what happened, what data is preserved, and what to do next.</td>
+            <td class="editable" contenteditable="true">Do not silently discard user input. Do not show error codes without explanation.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Modals and overlays</td>
+            <td class="editable" contenteditable="true">Use for focused single-task flows. Trap focus while open. Allow dismissal with Escape.</td>
+            <td class="editable" contenteditable="true">Do not use modals for non-critical information. Do not stack modals.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Notifications</td>
+            <td class="editable" contenteditable="true">Use for events the user did not directly trigger. Make them dismissable.</td>
+            <td class="editable" contenteditable="true">Do not use for confirmations of direct user actions — use inline feedback instead.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="content-examples">
+      <h2>12. Content examples</h2>
+      <div class="grid-two">
+        <article class="component-example">
+          <h3>Website hero</h3>
+          <h4 class="editable" contenteditable="true">Headline goes here</h4>
+          <p class="editable" contenteditable="true">Supporting copy. Show the expected rhythm and clarity for marketing pages — typically one sentence.</p>
+          <button type="button">Primary CTA</button>
+        </article>
+        <article class="component-example">
+          <h3>Product screen</h3>
+          <h4 class="editable" contenteditable="true">Screen title</h4>
+          <p class="editable" contenteditable="true">Short instruction or contextual helper copy.</p>
+          <label for="product-example">Input label</label><br>
+          <input id="product-example" type="text" placeholder="Placeholder">
+        </article>
+        <article class="component-example">
+          <h3>Email</h3>
+          <p class="editable" contenteditable="true"><strong>Subject:</strong> Replace with approved subject line style.</p>
+          <p class="editable" contenteditable="true"><strong>Preheader:</strong> Replace with approved preheader style.</p>
+          <p class="editable" contenteditable="true">Body copy. Keep it direct and useful. Define max length for transactional vs. marketing emails.</p>
+        </article>
+        <article class="component-example">
+          <h3>Social post</h3>
+          <p class="editable" contenteditable="true">Short social copy example. Define whether the brand uses humor, emoji, hashtags, or platform-specific phrasing. Note per-platform differences (LinkedIn vs. X vs. Instagram).</p>
+        </article>
+        <article class="component-example">
+          <h3>Push notification</h3>
+          <p class="editable" contenteditable="true"><strong>Title:</strong> Replace with approved title style (&lt;50 characters).</p>
+          <p class="editable" contenteditable="true"><strong>Body:</strong> Replace with approved body style (&lt;100 characters).</p>
+        </article>
+        <article class="component-example">
+          <h3>Help and documentation</h3>
+          <p class="editable" contenteditable="true">Define tone and structure for support articles, tooltips, and in-product help. Example: second person, imperative verbs, numbered steps for procedures.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="accessibility">
+      <h2>13. Accessibility</h2>
+      <p class="editable" contenteditable="true">Define the accessibility baseline and conformance target. <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2</a> Level AA is the minimum for most products.</p>
+
+      <h3>Core requirements</h3>
+      <ul>
+        <li class="editable" contenteditable="true"><strong>Color contrast:</strong> Text must meet 4.5:1 against its background (3:1 for large text and UI components).</li>
+        <li class="editable" contenteditable="true"><strong>Keyboard accessibility:</strong> All interactive elements must be reachable and operable by keyboard alone.</li>
+        <li class="editable" contenteditable="true"><strong>Focus indicators:</strong> Visible focus outlines required on all interactive elements. Do not suppress outline without providing an equivalent.</li>
+        <li class="editable" contenteditable="true"><strong>Labels:</strong> All form fields must have a programmatically associated label. Do not use placeholder text as the only label.</li>
+        <li class="editable" contenteditable="true"><strong>Error identification:</strong> Error messages must describe what went wrong and how to fix it.</li>
+        <li class="editable" contenteditable="true"><strong>Color as the only signal:</strong> Color must not be the only way to communicate meaning.</li>
+        <li class="editable" contenteditable="true"><strong>Alt text:</strong> Informative images must have useful alt text. Decorative images must use <code>alt=""</code>.</li>
+        <li class="editable" contenteditable="true"><strong>Semantic HTML:</strong> Use native HTML elements before ARIA. Use heading hierarchy logically.</li>
+        <li class="editable" contenteditable="true"><strong>Motion:</strong> Respect <code>prefers-reduced-motion</code>. Never produce flashing content (3 Hz+).</li>
+        <li class="editable" contenteditable="true"><strong>Responsive text:</strong> Content and function must be preserved when text is zoomed to 200%.</li>
+      </ul>
+
+      <h3>Testing checklist</h3>
+      <table>
+        <thead>
+          <tr><th>Test</th><th>Tool or method</th><th>Frequency</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable" contenteditable="true">Automated scan</td>
+            <td class="editable" contenteditable="true">axe, Lighthouse, or equivalent</td>
+            <td class="editable" contenteditable="true">Every build / CI pipeline</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Keyboard navigation</td>
+            <td class="editable" contenteditable="true">Manual — Tab, Shift+Tab, Enter, Space, arrow keys</td>
+            <td class="editable" contenteditable="true">Every new component or pattern</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Screen reader</td>
+            <td class="editable" contenteditable="true">VoiceOver (macOS/iOS), NVDA (Windows), TalkBack (Android)</td>
+            <td class="editable" contenteditable="true">Each major release</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Color contrast</td>
+            <td class="editable" contenteditable="true">Colour Contrast Analyser, browser DevTools</td>
+            <td class="editable" contenteditable="true">When color values change</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">200% zoom</td>
+            <td class="editable" contenteditable="true">Browser zoom</td>
+            <td class="editable" contenteditable="true">Each major release</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="governance">
+      <h2>14. Governance</h2>
+      <table>
+        <thead>
+          <tr><th>Decision area</th><th>Owner</th><th>Approval process</th><th>Review cadence</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable" contenteditable="true">Brand identity</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Product UI</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Marketing content</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Component library</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Accessibility standards</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+            <td class="editable" contenteditable="true">Replace</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>How to propose a change</h3>
+      <ol>
+        <li class="editable" contenteditable="true">Describe the change and the problem it solves.</li>
+        <li class="editable" contenteditable="true">Identify which sections and components are affected.</li>
+        <li class="editable" contenteditable="true">Submit to the appropriate owner listed above.</li>
+        <li class="editable" contenteditable="true">Await approval before implementing.</li>
+        <li class="editable" contenteditable="true">Update this document and notify stakeholders once approved.</li>
+      </ol>
+
+      <h3>Change log</h3>
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Version</th><th>Change</th><th>Owner</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable" contenteditable="true">YYYY-MM-DD</td>
+            <td class="editable" contenteditable="true">0.1</td>
+            <td class="editable" contenteditable="true">Initial draft.</td>
+            <td class="editable" contenteditable="true">Replace</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    /* ── Populate data-var spans with live CSS token values ──
+       Used for motion demo duration labels. Add data-var="--token-name"
+       to any inline element to show its current value from BRAND TOKENS. */
+    function initFromTokens() {
+      var root = document.documentElement;
+      document.querySelectorAll('[data-var]').forEach(function(el) {
+        var val = getComputedStyle(root).getPropertyValue(el.dataset.var).trim();
+        if (val) el.textContent = val;
+      });
+    }
+
+    /* ── Color swatches: live update when user types in browser ──
+       Swatch box colors are CSS-driven by .swatch-color-* classes (from BRAND TOKENS).
+       Browser edits set an inline style that overrides the class. */
+    function applySwatchColor(value, box) {
+      var test = new Option().style;
+      test.color = value.trim();
+      if (test.color !== '') {
+        box.style.background = value.trim();
+      }
+    }
+
+    document.addEventListener('input', function(e) {
+      var code = e.target.closest && e.target.closest('.swatch code');
+      if (code) {
+        var box = code.closest('.swatch').querySelector('.swatch-box');
+        if (box) { applySwatchColor(code.textContent, box); }
+      }
+    });
+
+    /* ── Downloads ── */
+    function triggerDownload(html, filename) {
+      var blob   = new Blob([html], { type: 'text/html' });
+      var url    = URL.createObjectURL(blob);
+      var anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadEditedHtml() {
+      triggerDownload(
+        '<!doctype html>\n' + document.documentElement.cloneNode(true).outerHTML,
+        'brand-design-system-editable.html'
+      );
+    }
+
+    function downloadReadOnly() {
+      var clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('[contenteditable]').forEach(function(el) {
+        el.removeAttribute('contenteditable');
+      });
+      clone.querySelectorAll('.edit-hint').forEach(function(el) { el.remove(); });
+      var toolbar = clone.querySelector('.toolbar');
+      if (toolbar) { toolbar.remove(); }
+      triggerDownload('<!doctype html>\n' + clone.outerHTML, 'brand-design-system.html');
+    }
+
+    /* ── Edit hints toggle ── */
+    function toggleEditHints() {
+      document.querySelectorAll('.edit-hint').forEach(function(el) {
+        el.hidden = !el.hidden;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initFromTokens);
+  </script>
+</body>
+</html>
