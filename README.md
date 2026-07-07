@@ -2,12 +2,41 @@
 
 A self-contained, single-file HTML template for creating a brand design system document. Designed to be filled in by an AI assistant and reviewed in the browser — no build tools, no dependencies, no accounts required.
 
+## Files
+
+| File | What it is |
+|------|-----------|
+| `brand_design_system_template.html` | The brand-neutral template. Placeholder copy, neutral tokens, and a labeled UI component gallery styled with system colors so it inherits whatever tokens you set. |
+| `examples/machinations.html` | A fully worked example: the template filled in for **Machinations**, a fictional strategy board game (pastoral Ghibli-style palette, Cinzel/Nunito type, in-character copy). Shows what every section — including the component gallery — looks like after an AI applies a real brand. Component IDs are identical to the template's, demonstrating the "content changes, IDs don't" rule. |
+
 ## Intended workflow
 
 1. **Give an AI a brand description.** Ask it to fill in a copy of `brand_design_system_template.html`.
 2. **The AI edits the file** in two parts: it sets design tokens (colors, fonts, spacing) in one block, then fills in content (copy, rules, examples) throughout the document.
 3. **Open the file in a browser.** Color swatches, type scale, spacing bars, and motion demos all reflect the AI's token choices immediately.
 4. **Review and iterate.** Edit anything directly in the browser, then download a new copy to share or continue working from.
+
+Once the brand is in place, the file doubles as a **design review surface**: the human suggests a design idea, the AI applies it to the file as a demonstration, and the human reviews the component gallery (section 10) in the browser — naming exact elements by their visible ID chips to request further changes. See `examples/machinations.html` for what a finished pass looks like.
+
+## Component gallery and element IDs (section 10)
+
+Section 10 is a labeled component gallery — the shared vocabulary between a human reviewer and an AI editor. It covers buttons, form controls, cards and stat tiles, alerts and banners, badges/chips/tags, tables and lists, accordions, navigation (navbar, tabs, breadcrumb, pagination, side menu), overlays (modals, drawer, toasts, tooltip, popover), progress/feedback (progress, meter, spinner, skeleton, empty state), and game HUD pieces (resources, turn indicator, player status, score).
+
+**The review loop:**
+
+1. The human describes a design idea ("what if primary actions were gold?").
+2. The AI applies it to this file; the human opens or refreshes it in a browser.
+3. Every component carries a small dark **ID chip** (`btn-primary`, `modal-confirm`, `toast-error`) rendered from its `id` attribute.
+4. The human names exactly what should change next: "keep `btn-primary`, but `btn-danger` needs more contrast, and `modal-confirm`'s footer feels cramped."
+
+**Conventions (AI editors must preserve these):**
+
+- IDs are a stable API. Never rename or remove one unless asked — including when filling in the template for a brand. The Machinations example keeps every template ID; only copy and CSS differ.
+- Naming: `component-variant[-state]` in kebab-case — `btn-primary-hover`, `input-text-error`, `toast-success`.
+- Every component sits in a `<div class="spec">` wrapper; the component root carries the `id`. The chip renders automatically on load — never write chips by hand.
+- Forced state demos use the classes `.is-hover`, `.is-focus`, and `.is-open` so hover/focus/open states are visible without interaction.
+- Stateful components (modals, drawer, toasts) appear twice: a static render (canonical, plain id — edit this one first) and a live twin (`modal-confirm-live`) triggered from the "Live previews" button row. Keep both in sync.
+- The chips are meta-UI for the review workflow, not part of the brand. They can be toggled with the "Show/hide element IDs" toolbar button.
 
 ## How to fill in the template (AI guide)
 
@@ -54,7 +83,7 @@ The default CSS uses plain browser appearance by design. To make the document lo
 | 7 | Imagery and photography | Photo and illustration style, accessibility requirements |
 | 8 | Voice and writing | Voice principles, word choice table, microcopy examples |
 | 9 | Layout and spacing | Spacing scale (token-driven visual bars), breakpoints, elevation |
-| 10 | UI components | Buttons, forms, cards, navigation, alerts, tables, progress |
+| 10 | UI components | Labeled component gallery with visible ID chips: buttons, forms, cards, alerts, badges, tables, navigation, overlays (static + live), feedback, game HUD |
 | 11 | UX patterns | Onboarding, empty states, destructive actions, modals |
 | 12 | Content examples | Hero, product screen, email, social, push notifications |
 | 13 | Accessibility | WCAG baseline, core requirements, testing checklist |
@@ -68,6 +97,7 @@ The default CSS uses plain browser appearance by design. To make the document lo
 | Download (read-only) | Saves a clean version with the toolbar and edit hints removed — suitable for sharing |
 | Print / Save as PDF | Opens the browser print dialog |
 | Show/hide edit hints | Toggles the instructional note at the top |
+| Show/hide element IDs | Toggles the dark ID chips over every gallery component |
 
 Typing any valid hex code or CSS color value into a swatch label updates the color preview instantly.
 
