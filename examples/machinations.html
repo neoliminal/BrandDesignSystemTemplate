@@ -1185,6 +1185,18 @@
       .toolbar, #toast-region, #drawer-side-live { display: none; }
       body { padding: 0.5in; background: white; }
     }
+    /* ── AI brand guide (section 15) ── */
+    .ai-guide-output {
+      max-height: 24em;
+      overflow: auto;
+      white-space: pre-wrap;
+      padding: 1em;
+      border: 1px solid rgba(45, 168, 220, 0.25);
+      border-radius: 6px;
+      background: var(--color-background);
+      font-family: var(--font-mono);
+      font-size: var(--font-size-small);
+    }
   </style>
 </head>
 <body>
@@ -1192,6 +1204,7 @@
     <div class="toolbar" aria-label="Template actions">
       <button type="button" onclick="downloadEditedHtml()">Download (editable)</button>
       <button type="button" onclick="downloadReadOnly()">Download (read-only)</button>
+      <button type="button" onclick="downloadAiGuide()">Download AI guide (.md)</button>
       <button type="button" onclick="window.print()">Print / Save as PDF</button>
       <button type="button" onclick="toggleEditHints()">Show/hide edit hints</button>
       <button type="button" onclick="toggleSpecChips()">Show/hide element IDs</button>
@@ -1200,12 +1213,12 @@
     <header>
       <h1 class="editable" contenteditable="true">Machinations</h1>
       <p class="editable" contenteditable="true"><strong>Brand:</strong> Machinations</p>
-      <p class="editable" contenteditable="true"><strong>Version:</strong> 0.2 &nbsp; <strong>Owner:</strong> Design &nbsp; <strong>Last updated:</strong> 2026-07-07</p>
+      <p class="editable" contenteditable="true"><strong>Version:</strong> 0.3 &nbsp; <strong>Owner:</strong> Design &nbsp; <strong>Last updated:</strong> 2026-12-29</p>
       <p class="editable" contenteditable="true">This document defines the visual, written, and interaction standards for Machinations — a game of beautiful kingdoms and terrible people. It is the reference for designers, developers, writers, and partners.</p>
     </header>
 
     <aside class="note edit-hint">
-      <strong>How to use this document:</strong> Click any field to edit it directly. Type any hex or CSS color into a swatch label to preview it live. Use the toolbar to download an editable or read-only copy. In <a href="#components">section 10</a>, every UI component carries a small dark ID chip (e.g. <code>btn-primary</code>) — use those IDs to name exactly what should change.
+      <strong>How to use this document:</strong> Click any field to edit it directly. Type any hex or CSS color into a swatch label to preview it live. Use the toolbar to download an editable or read-only copy. In <a href="#components">section 10</a>, every UI component carries a small dark ID chip (e.g. <code>btn-primary</code>) — use those IDs to name exactly what should change. In <a href="#ai-guide">section 15</a>, copy or download the guide that tells AI tools how to apply the brand.
     </aside>
 
     <nav aria-label="Table of contents">
@@ -1239,6 +1252,7 @@
         <li><a href="#content-examples">12. Content examples</a></li>
         <li><a href="#accessibility">13. Accessibility</a></li>
         <li><a href="#governance">14. Governance</a></li>
+        <li><a href="#ai-guide">15. AI brand guide</a></li>
       </ul>
     </nav>
 
@@ -1564,7 +1578,7 @@
       <p class="editable" contenteditable="true">Motion in Machinations should feel pastoral and unhurried — like a gentle breeze over rolling hills. There is no urgency in a beautiful place. Even the most devastating move should animate gracefully. All motion must respect <code>prefers-reduced-motion</code>.</p>
 
       <h3>Duration scale</h3>
-      <p>Hover each box to preview the speed.</p>
+      <p data-ai-skip>Hover each box to preview the speed.</p>
       <div class="motion-demo">
         <div class="motion-demo-item">
           <div class="motion-demo-box" data-duration="fast" aria-label="Fast transition preview"></div>
@@ -1717,7 +1731,7 @@
       <h2>9. Layout and spacing</h2>
       <p class="editable" contenteditable="true">Generous spacing. Open fields don't crowd each other, and neither should UI elements. The spacing scale is slightly larger than convention to reflect the pastoral, unhurried nature of the brand.</p>
 
-      <h3>Spacing scale</h3>
+      <h3 data-ai-skip>Spacing scale</h3>
       <div class="spacing-visual" aria-label="Spacing scale preview">
         <div class="spacing-item">
           <code>--space-2xs</code>
@@ -2520,6 +2534,12 @@
         </thead>
         <tbody>
           <tr>
+            <td class="editable" contenteditable="true">2026-12-29</td>
+            <td class="editable" contenteditable="true">0.3</td>
+            <td class="editable" contenteditable="true">Added section 15, an AI brand guide with a generated Markdown export.</td>
+            <td class="editable" contenteditable="true">Design</td>
+          </tr>
+          <tr>
             <td class="editable" contenteditable="true">2026-07-07</td>
             <td class="editable" contenteditable="true">0.2</td>
             <td class="editable" contenteditable="true">Expanded section 10 into a labeled component gallery: visible ID chips on every component, static + live overlays, navigation, feedback, and game HUD elements.</td>
@@ -2533,6 +2553,142 @@
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <section id="ai-guide">
+      <h2>15. AI brand guide</h2>
+      <p class="editable" contenteditable="true">Rules for AI tools that write, illustrate, or build for Machinations. AI tends to resolve the brand's contradiction by making it darker or by explaining the joke. Both are wrong.</p>
+
+      <div class="component-example" data-ai-skip>
+        <h3>Give this brand to an AI</h3>
+        <p><strong>Short prompt:</strong> the brief plus the always and never rules. Paste it into a chat or a custom-instructions field.<br>
+        <strong>Full guide:</strong> a Markdown file built from this whole document, including tokens and component IDs. Attach it to a project, or save it in a code repository as <code>BRAND.md</code>.</p>
+        <div class="component-row">
+          <button type="button" class="btn" onclick="copyAiPrompt()">Copy short prompt</button>
+          <button type="button" class="btn" onclick="copyAiGuide()">Copy full guide</button>
+          <button type="button" class="btn" onclick="downloadAiGuide()">Download full guide (.md)</button>
+        </div>
+        <p id="ai-guide-status" role="status"></p>
+        <details id="ai-guide-preview">
+          <summary>Preview full guide</summary>
+          <pre id="ai-guide-output" class="ai-guide-output" tabindex="0" aria-label="Generated AI brand guide"></pre>
+        </details>
+      </div>
+
+      <h3>Brand brief</h3>
+      <p id="ai-brief" class="editable" contenteditable="true">Machinations is a strategy board game of alliances and betrayal for 3–6 players, dressed as a sunlit pastoral anime. It looks and sounds like an invitation to a lovely afternoon: sky blue, meadow green, warm gold, Cinzel headings, Nunito body text. The copy is warm, courtly, and in character, and it speaks of kingdoms, councils, and harvests. The darkness is implied and never announced. If a draft feels menacing, or explains that betrayal is the point, it is off-brand.</p>
+
+      <div class="grid-two">
+        <article>
+          <h3>Always</h3>
+          <ul id="ai-always">
+            <li class="editable" contenteditable="true">Write as a gracious royal court: warm, polite, and slightly too calm.</li>
+            <li class="editable" contenteditable="true">Use the exact color, type, spacing, and motion tokens. Refer to them by token name in code.</li>
+            <li class="editable" contenteditable="true">Say alliance, pact, kingdom, realm, council, and decree. Players are recalled, reassigned, or retired.</li>
+            <li class="editable" contenteditable="true">Show bright skies, rolling hills, warm sunlight, and friendly, trustworthy faces.</li>
+            <li class="editable" contenteditable="true">Reuse an existing component by its ID before designing a new one.</li>
+            <li class="editable" contenteditable="true">Use dark text on Meadow, and check contrast for any text on Sky.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Never</h3>
+          <ul id="ai-never">
+            <li class="editable" contenteditable="true">Explain, hint at, or wink about the betrayal in in-game copy.</li>
+            <li class="editable" contenteditable="true">Use swords, blood, skulls, dark forests, gothic architecture, or menacing expressions.</li>
+            <li class="editable" contenteditable="true">Say eliminated, killed, or defeated, or use red for a player leaving the game.</li>
+            <li class="editable" contenteditable="true">Recolor or generate the wordmark. Leave a labeled placeholder for the approved file.</li>
+            <li class="editable" contenteditable="true">Name a studio, artist, or show in an image prompt. Describe the visual traits instead.</li>
+            <li class="editable" contenteditable="true">Invent rules, player counts, prices, reviews, or awards. Name the gap and ask.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3>Prompt starters</h3>
+      <table>
+        <thead>
+          <tr><th>Task</th><th>Prompt</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Game copy</td>
+            <td class="editable" contenteditable="true">Write [message] for the moment when [event]. Speak as the royal court, in one or two short sentences. Stay warm and neutral even when the event is terrible for the player. Give three options.</td>
+          </tr>
+          <tr>
+            <td>Product UI</td>
+            <td class="editable" contenteditable="true">Build [screen] using the design tokens and existing component IDs. Include empty, loading, and error states, all in character. List anything you added that the guide does not cover.</td>
+          </tr>
+          <tr>
+            <td>Image generation</td>
+            <td class="editable" contenteditable="true">[Subject] in a wide pastoral landscape, hand-painted anime background style, rolling green hills, vivid blue sky with towering soft clouds, warm golden afternoon sunlight, gently blurred distance, slightly oversaturated, peaceful and inviting.</td>
+          </tr>
+          <tr>
+            <td>Image exclusions</td>
+            <td class="editable" contenteditable="true">Text, logos, watermarks, weapons, blood, skulls, dark forest, gothic architecture, storm, night, desaturated colors, menacing expressions.</td>
+          </tr>
+          <tr>
+            <td>Brand review</td>
+            <td class="editable" contenteditable="true">Review the work below against the brand guide. For each problem, quote it, name the rule it breaks, and give a corrected version. Check first for menace, war language, and copy that gives away the joke.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>On-brand and off-brand output</h3>
+      <table>
+        <thead>
+          <tr><th>Context</th><th>On-brand</th><th>Off-brand</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable" contenteditable="true">Player leaves the game</td>
+            <td class="editable" contenteditable="true">Lord Ashvane has been recalled to the capital. The kingdom remembers their service.</td>
+            <td class="editable" contenteditable="true">Lord Ashvane has been ELIMINATED!</td>
+            <td class="editable" contenteditable="true">Elimination is a polite announcement, never a defeat.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Breaking an alliance</td>
+            <td class="editable" contenteditable="true">Dissolve your alliance with Lord Vane? This action will be recorded.</td>
+            <td class="editable" contenteditable="true">Betray Lord Vane? There's no going back…</td>
+            <td class="editable" contenteditable="true">The interface should feel like paperwork. No drama.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Key art</td>
+            <td class="editable" contenteditable="true">Friends sharing a picnic above a bright village, golden light, open sky.</td>
+            <td class="editable" contenteditable="true">Hooded figures plotting by candlelight in a castle.</td>
+            <td class="editable" contenteditable="true">The art stays silent about what happens in the game.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>AI permissions</h3>
+      <table>
+        <thead>
+          <tr><th>Level</th><th>What it covers</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Allowed</td>
+            <td class="editable" contenteditable="true">Drafts, copy variations, internal mockups, concept images, alt text, and brand reviews.</td>
+          </tr>
+          <tr>
+            <td>Needs human approval</td>
+            <td class="editable" contenteditable="true">Anything published, final box or card art, rules text, and pricing. Use the owners in section 14.</td>
+          </tr>
+          <tr>
+            <td>Not allowed</td>
+            <td class="editable" contenteditable="true">New wordmarks or marks, invented reviews or awards, and imitations of real people.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Check before delivering</h3>
+      <ol>
+            <li class="editable" contenteditable="true">A stranger would see only a charming game about a pleasant kingdom.</li>
+            <li class="editable" contenteditable="true">New copy follows the word choice table. Approved copy quoted in this guide may be reused as is.</li>
+            <li class="editable" contenteditable="true">Every color and typeface matches a token.</li>
+            <li class="editable" contenteditable="true">Red appears only for errors and destructive actions.</li>
+            <li class="editable" contenteditable="true">Game facts came from supplied material.</li>
+            <li class="editable" contenteditable="true">Text contrast, labels, and alt text meet the accessibility requirements.</li>
+      </ol>
     </section>
   </main>
 
@@ -2561,8 +2717,8 @@
       }
     });
 
-    function triggerDownload(html, filename) {
-      var blob = new Blob([html], { type: 'text/html' });
+    function triggerDownload(content, filename, type) {
+      var blob = new Blob([content], { type: type || 'text/html' });
       var url  = URL.createObjectURL(blob);
       var a    = document.createElement('a');
       a.href = url; a.download = filename;
@@ -2575,6 +2731,12 @@
       clone.querySelectorAll('dialog[open]').forEach(function(el) { el.removeAttribute('open'); });
       var drawer = clone.querySelector('#drawer-side-live');
       if (drawer) drawer.classList.remove('is-open');
+      var aiOutput = clone.querySelector('#ai-guide-output');
+      if (aiOutput) {
+        aiOutput.textContent = '';
+        clone.querySelector('#ai-guide-status').textContent = '';
+        clone.querySelector('#ai-guide-preview').removeAttribute('open');
+      }
       return clone;
     }
 
@@ -2660,10 +2822,168 @@
       });
     }
 
+    /* ── AI brand guide (section 15) ──
+       Builds Markdown from the current page, so browser edits are included.
+       Token values come from BRAND TOKENS unless the user edited a value in
+       the browser (marked with data-edited). Add data-ai-skip to any element
+       to leave it out of the export. */
+    function aiText(el) {
+      var clone = el.cloneNode(true);
+      clone.querySelectorAll('br').forEach(function(n) { n.replaceWith(' '); });
+      clone.querySelectorAll('div, p').forEach(function(n) { n.prepend(' '); });
+      clone.querySelectorAll('code').forEach(function(n) { n.textContent = '`' + n.textContent + '`'; });
+      clone.querySelectorAll('strong').forEach(function(n) { n.textContent = '**' + n.textContent.trim() + '**'; });
+      return clone.textContent.replace(/\s+/g, ' ').trim();
+    }
+
+    function aiRow(cells) {
+      return '| ' + cells.map(function(c) { return c.replace(/\|/g, '\\|'); }).join(' | ') + ' |';
+    }
+
+    function aiList(list) {
+      return Array.from(list.children).map(function(li, i) {
+        return (list.tagName === 'OL' ? (i + 1) + '. ' : '- ') + aiText(li);
+      }).join('\n');
+    }
+
+    function aiBlocks(node, out) {
+      Array.from(node.children).forEach(function(el) {
+        if (el.matches('h2, svg, input, [data-ai-skip], .swatch-list, .icon-grid, .placeholder-logo, .type-sample, .spacing-visual, .motion-demo')) return;
+        if (el.tagName === 'H3') out.push('### ' + aiText(el));
+        else if (el.tagName === 'H4') out.push('**' + aiText(el) + '**');
+        else if (el.tagName === 'P') out.push(aiText(el));
+        else if (el.tagName === 'BUTTON') out.push('Button: ' + aiText(el));
+        else if (el.tagName === 'LABEL') out.push('Field label: ' + aiText(el));
+        else if (el.tagName === 'UL' || el.tagName === 'OL') out.push(aiList(el));
+        else if (el.tagName === 'TABLE') {
+          var rows = Array.from(el.rows).map(function(r) { return Array.from(r.cells).map(aiText); });
+          out.push([aiRow(rows[0]), aiRow(rows[0].map(function() { return '---'; }))]
+            .concat(rows.slice(1).map(aiRow)).join('\n'));
+        }
+        else aiBlocks(el, out);
+      });
+    }
+
+    /* Name of the token a value label belongs to, or '' */
+    function aiTokenOf(code) {
+      var swatch = code.closest('.swatch');
+      if (swatch) {
+        var match = /swatch-color-([\w-]+)/.exec(swatch.querySelector('.swatch-box').className);
+        return match ? '--color-' + match[1] : '';
+      }
+      var row = code.closest('tr');
+      var name = row && Array.from(row.querySelectorAll('code')).find(function(c) { return /^--/.test(c.textContent.trim()); });
+      return name && name !== code ? name.textContent.trim() : '';
+    }
+
+    function aiTokens() {
+      var rule = Array.from(document.querySelector('style').sheet.cssRules).find(function(r) { return r.selectorText === ':root'; });
+      var edited = {}, usage = {};
+      document.querySelectorAll('code[data-edited]').forEach(function(c) { edited[aiTokenOf(c)] = c.textContent.trim(); });
+      document.querySelectorAll('tr, .spacing-item').forEach(function(row) {
+        var name = Array.from(row.querySelectorAll('code')).find(function(c) { return /^--/.test(c.textContent.trim()); });
+        if (name && !usage[name.textContent.trim()]) usage[name.textContent.trim()] = aiText(row.lastElementChild);
+      });
+      document.querySelectorAll('.swatch').forEach(function(s) {
+        var token = aiTokenOf(s.querySelector('code'));
+        usage[token] = aiText(s.querySelector('strong')) + ': ' + (usage[token] || aiText(s.querySelector('span')));
+      });
+      var rows = Array.from(rule.style).filter(function(n) { return /^--/.test(n); }).map(function(n) {
+        return aiRow(['`' + n + '`', '`' + (edited[n] || rule.style.getPropertyValue(n).trim()) + '`', usage[n] || '']);
+      });
+      return [aiRow(['Token', 'Value', 'Usage']), aiRow(['---', '---', '---'])].concat(rows).join('\n');
+    }
+
+    function aiBrandName() {
+      var p = Array.from(document.querySelectorAll('header p')).find(function(el) { return /^\s*Brand:/.test(el.textContent); });
+      return p ? p.textContent.replace(/^\s*Brand:\s*/, '').trim() : document.querySelector('h1').textContent.trim();
+    }
+
+    function buildAiPrompt() {
+      return ['You are creating work for the brand ' + aiBrandName() + '. Follow these brand rules.',
+        aiText(document.getElementById('ai-brief')),
+        'Always:\n' + aiList(document.getElementById('ai-always')),
+        'Never:\n' + aiList(document.getElementById('ai-never'))].join('\n\n') + '\n';
+    }
+
+    function buildAiGuide() {
+      var out = ['# ' + aiBrandName() + ': AI brand guide',
+        'Follow this guide when you write, design, illustrate, or build for this brand. If rules conflict, the AI rules come first, then accessibility, then the rest. Use token values exactly. If the guide does not cover something, say so and ask.'];
+      function add(id, title) {
+        var section = document.getElementById(id);
+        if (!section) return;
+        out.push('## ' + (title || section.querySelector('h2').textContent.replace(/^\d+\.\s*/, '')));
+        aiBlocks(section, out);
+      }
+      add('ai-guide', 'AI rules');
+      add('brand-foundation');
+      add('voice');
+      out.push('## Design tokens', aiTokens());
+      ['logo', 'typography', 'iconography', 'motion', 'imagery', 'layout'].forEach(function(id) { add(id); });
+      out.push('## UI component IDs', Array.from(document.querySelectorAll('#components .spec')).map(function(spec) {
+        var target = spec.querySelector('[id]');
+        return target ? '`' + target.id + '`' : '';
+      }).filter(Boolean).join(', '));
+      ['patterns', 'content-examples', 'accessibility'].forEach(function(id) { add(id); });
+      return out.join('\n\n') + '\n';
+    }
+
+    function aiStatus(message, text) {
+      var left = (text.match(/Replace with|YYYY-MM-DD|Principle \d:/g) || []).length;
+      document.getElementById('ai-guide-status').textContent = message +
+        (left ? ' It still contains ' + left + ' unfilled placeholder' + (left === 1 ? '' : 's') + '.' : '');
+    }
+
+    function aiCopy(text, label) {
+      function done() { aiStatus(label + ' copied.', text); }
+      function fallback() {
+        var area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        var ok = document.execCommand('copy');
+        area.remove();
+        if (ok) done(); else aiStatus('Copy was blocked. Download the guide instead.', '');
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    }
+
+    function copyAiPrompt() { aiCopy(buildAiPrompt(), 'Short prompt'); }
+    function copyAiGuide()  { aiCopy(buildAiGuide(), 'Full guide'); }
+
+    function downloadAiGuide() {
+      var text = buildAiGuide();
+      var slug = aiBrandName().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'brand';
+      triggerDownload(text, slug + '-ai-guide.md', 'text/markdown');
+      aiStatus('Full guide downloaded.', text);
+    }
+
+    function initAiGuide() {
+      var preview = document.getElementById('ai-guide-preview');
+      function render() {
+        if (preview.open) document.getElementById('ai-guide-output').textContent = buildAiGuide();
+      }
+      preview.addEventListener('toggle', render);
+      document.addEventListener('input', function(e) {
+        var code = e.target.closest && e.target.closest('code.editable');
+        var token = code && aiTokenOf(code);
+        if (token) {
+          /* The latest edit to a token wins. */
+          document.querySelectorAll('code[data-edited]').forEach(function(c) {
+            if (aiTokenOf(c) === token) c.removeAttribute('data-edited');
+          });
+          code.setAttribute('data-edited', 'true');
+        }
+        render();
+      });
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
       initFromTokens();
       initSpecChips();
       initTabs();
+      initAiGuide();
     });
   </script>
 </body>

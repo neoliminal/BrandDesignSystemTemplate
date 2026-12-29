@@ -27,6 +27,13 @@
   ║    Leave all HTML structure, class names, and id attributes       ║
   ║    unchanged. Only edit text inside elements.                     ║
   ║                                                                   ║
+  ║  STEP 2B — WRITE THE AI BRAND GUIDE  (section 15, do this last)   ║
+  ║    Section 15 tells other AI tools how to apply the brand.        ║
+  ║    Distill it from sections 1-14; do not add new brand facts.     ║
+  ║    Write direct, checkable rules, and make the off-brand          ║
+  ║    examples the mistakes an AI would really make. Keep the ids:   ║
+  ║    the Markdown export is generated from them.                    ║
+  ║                                                                   ║
   ║  STEP 3 — APPLY VISUAL STYLE  (optional, separate pass)           ║
   ║    The default CSS uses plain browser appearance by design.       ║
   ║    To make the document look like the brand, replace the CSS      ║
@@ -1143,6 +1150,16 @@
       .toolbar, #toast-region, #drawer-side-live { display: none; }
       body { margin: 0.5in; }
     }
+    /* ── AI brand guide (section 15) ── */
+    .ai-guide-output {
+      max-height: 24em;
+      overflow: auto;
+      white-space: pre-wrap;
+      padding: 1em;
+      border: 1px solid ButtonBorder;
+      font-family: var(--font-mono);
+      font-size: var(--font-size-small);
+    }
   </style>
 </head>
 <body>
@@ -1150,6 +1167,7 @@
     <div class="toolbar" aria-label="Template actions">
       <button type="button" onclick="downloadEditedHtml()">Download (editable)</button>
       <button type="button" onclick="downloadReadOnly()">Download (read-only)</button>
+      <button type="button" onclick="downloadAiGuide()">Download AI guide (.md)</button>
       <button type="button" onclick="window.print()">Print / Save as PDF</button>
       <button type="button" onclick="toggleEditHints()">Show/hide edit hints</button>
       <button type="button" onclick="toggleSpecChips()">Show/hide element IDs</button>
@@ -1170,6 +1188,7 @@
         <li>Use the toolbar to download an editable copy or a clean read-only version.</li>
         <li>Replace the CSS below the <strong>BRAND TOKENS</strong> block when you are ready to apply your brand's visual style.</li>
         <li>In <a href="#components">section 10</a>, every UI component carries a small dark ID chip (e.g. <code>btn-primary</code>) — use those IDs to name exactly what should change.</li>
+        <li>In <a href="#ai-guide">section 15</a>, copy or download a guide that tells AI tools how to apply the brand.</li>
       </ol>
     </aside>
 
@@ -1204,6 +1223,7 @@
         <li><a href="#content-examples">12. Content examples</a></li>
         <li><a href="#accessibility">13. Accessibility</a></li>
         <li><a href="#governance">14. Governance</a></li>
+        <li><a href="#ai-guide">15. AI brand guide</a></li>
       </ul>
     </nav>
 
@@ -1587,7 +1607,7 @@
       <p class="editable" contenteditable="true">Define easing curves, duration scale, and the rules for when and how animation is used. All motion must respect <code>prefers-reduced-motion</code> — provide static or instant alternatives for users who opt out.</p>
 
       <h3>Duration scale</h3>
-      <p>Hover each box to preview the speed. Durations read from <strong>BRAND TOKENS</strong>.</p>
+      <p data-ai-skip>Hover each box to preview the speed. Durations read from <strong>BRAND TOKENS</strong>.</p>
       <div class="motion-demo">
         <div class="motion-demo-item">
           <div class="motion-demo-box" data-duration="fast" aria-label="Fast transition preview"></div>
@@ -1795,7 +1815,7 @@
       <h2>9. Layout and spacing</h2>
       <p class="editable" contenteditable="true">Define grid, spacing, breakpoints, page width, and responsive behavior. Bar widths below read from <strong>BRAND TOKENS</strong> — update the <code>--space-*</code> variables to see them scale.</p>
 
-      <h3>Spacing scale</h3>
+      <h3 data-ai-skip>Spacing scale</h3>
       <div class="spacing-visual" aria-label="Spacing scale preview">
         <div class="spacing-item">
           <code>--space-2xs</code>
@@ -2680,6 +2700,141 @@
         </tbody>
       </table>
     </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <section id="ai-guide">
+      <h2>15. AI brand guide</h2>
+      <p class="editable" contenteditable="true">Rules for AI tools that write, design, illustrate, or build for the brand. Sections 1–14 explain the brand to people; this section turns them into direct instructions an AI can follow.</p>
+
+      <div class="component-example" data-ai-skip>
+        <h3>Give this brand to an AI</h3>
+        <p><strong>Short prompt:</strong> the brief plus the always and never rules. Paste it into a chat or a custom-instructions field.<br>
+        <strong>Full guide:</strong> a Markdown file built from this whole document, including tokens and component IDs. Attach it to a project, or save it in a code repository as <code>BRAND.md</code>.</p>
+        <div class="component-row">
+          <button type="button" onclick="copyAiPrompt()">Copy short prompt</button>
+          <button type="button" onclick="copyAiGuide()">Copy full guide</button>
+          <button type="button" onclick="downloadAiGuide()">Download full guide (.md)</button>
+        </div>
+        <p id="ai-guide-status" role="status"></p>
+        <details id="ai-guide-preview">
+          <summary>Preview full guide</summary>
+          <pre id="ai-guide-output" class="ai-guide-output" tabindex="0" aria-label="Generated AI brand guide"></pre>
+        </details>
+      </div>
+
+      <h3>Brand brief</h3>
+      <p id="ai-brief" class="editable" contenteditable="true">Replace with a 3–5 sentence brief that works on its own: what the brand is, who it serves, how it sounds, how it looks, and the one thing an AI is most likely to get wrong.</p>
+
+      <div class="grid-two">
+        <article>
+          <h3>Always</h3>
+          <ul id="ai-always">
+            <li class="editable" contenteditable="true">Use the exact color, type, spacing, and motion tokens. Refer to them by token name in code.</li>
+            <li class="editable" contenteditable="true">Follow the voice principles and word choices, including in button labels, errors, and alt text.</li>
+            <li class="editable" contenteditable="true">Reuse an existing component by its ID before designing a new one.</li>
+            <li class="editable" contenteditable="true">Meet the accessibility requirements, and state any contrast pair that has not been checked.</li>
+            <li class="editable" contenteditable="true">Replace with a brand-specific rule.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Never</h3>
+          <ul id="ai-never">
+            <li class="editable" contenteditable="true">Invent colors, typefaces, logo variants, or taglines.</li>
+            <li class="editable" contenteditable="true">Redraw, recolor, or generate the logo. Leave a labeled placeholder for the approved file.</li>
+            <li class="editable" contenteditable="true">Make up facts, statistics, customer quotes, prices, or product claims.</li>
+            <li class="editable" contenteditable="true">Fill a gap in this guide by guessing. Name the gap and ask.</li>
+            <li class="editable" contenteditable="true">Replace with a brand-specific rule.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3>Prompt starters</h3>
+      <table>
+        <thead>
+          <tr><th>Task</th><th>Prompt</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Marketing copy</td>
+            <td class="editable" contenteditable="true">Write [format] for [audience] about [topic]. Goal: [action]. Follow the voice principles and word choices. Give two options and note any claim that needs a source.</td>
+          </tr>
+          <tr>
+            <td>Product UI</td>
+            <td class="editable" contenteditable="true">Build [screen] using the design tokens and existing component IDs. Include empty, loading, and error states. List anything you added that the guide does not cover.</td>
+          </tr>
+          <tr>
+            <td>Image generation</td>
+            <td class="editable" contenteditable="true">Replace with a reusable image prompt: subject, medium, composition, lighting, palette in plain color words, and mood. Example: [subject], flat geometric illustration, generous empty space, soft daylight, navy and warm white, calm.</td>
+          </tr>
+          <tr>
+            <td>Image exclusions</td>
+            <td class="editable" contenteditable="true">Replace with what to exclude. Example: text, logos, watermarks, heavy filters, staged stock-photo poses.</td>
+          </tr>
+          <tr>
+            <td>Brand review</td>
+            <td class="editable" contenteditable="true">Review the work below against the brand guide. For each problem, quote it, name the rule it breaks, and give a corrected version. Do not flag personal preferences.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>On-brand and off-brand output</h3>
+      <table>
+        <thead>
+          <tr><th>Context</th><th>On-brand</th><th>Off-brand</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="editable" contenteditable="true">Headline</td>
+            <td class="editable" contenteditable="true">Replace with an approved headline.</td>
+            <td class="editable" contenteditable="true">Replace with a plausible headline that gets the brand wrong.</td>
+            <td class="editable" contenteditable="true">Replace with the rule that separates them.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Error message</td>
+            <td class="editable" contenteditable="true">Replace with an approved error message.</td>
+            <td class="editable" contenteditable="true">Replace with an off-brand error message.</td>
+            <td class="editable" contenteditable="true">Replace with the rule that separates them.</td>
+          </tr>
+          <tr>
+            <td class="editable" contenteditable="true">Visual</td>
+            <td class="editable" contenteditable="true">Replace with a description of an on-brand image or layout.</td>
+            <td class="editable" contenteditable="true">Replace with a description of an off-brand one.</td>
+            <td class="editable" contenteditable="true">Replace with the rule that separates them.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>AI permissions</h3>
+      <table>
+        <thead>
+          <tr><th>Level</th><th>What it covers</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Allowed</td>
+            <td class="editable" contenteditable="true">Drafts, variations, internal mockups, alt text, and brand reviews.</td>
+          </tr>
+          <tr>
+            <td>Needs human approval</td>
+            <td class="editable" contenteditable="true">Anything published, legal or pricing copy, claims about results, and images of people.</td>
+          </tr>
+          <tr>
+            <td>Not allowed</td>
+            <td class="editable" contenteditable="true">New logos, invented testimonials, imitations of real people, and confidential data in unapproved tools.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Check before delivering</h3>
+      <ol>
+            <li class="editable" contenteditable="true">Every color and typeface matches a token.</li>
+            <li class="editable" contenteditable="true">The copy passes the word choice table and would sit naturally beside the content examples.</li>
+            <li class="editable" contenteditable="true">Nothing on the never list appears.</li>
+            <li class="editable" contenteditable="true">Facts and claims came from supplied material.</li>
+            <li class="editable" contenteditable="true">Text contrast, labels, and alt text meet the accessibility requirements.</li>
+      </ol>
+    </section>
   </main>
 
   <div id="toast-region" aria-live="polite"></div>
@@ -2716,8 +2871,8 @@
     });
 
     /* ── Downloads ── */
-    function triggerDownload(html, filename) {
-      var blob   = new Blob([html], { type: 'text/html' });
+    function triggerDownload(content, filename, type) {
+      var blob   = new Blob([content], { type: type || 'text/html' });
       var url    = URL.createObjectURL(blob);
       var anchor = document.createElement('a');
       anchor.href = url;
@@ -2735,6 +2890,12 @@
       clone.querySelectorAll('dialog[open]').forEach(function(el) { el.removeAttribute('open'); });
       var drawer = clone.querySelector('#drawer-side-live');
       if (drawer) { drawer.classList.remove('is-open'); }
+      var aiOutput = clone.querySelector('#ai-guide-output');
+      if (aiOutput) {
+        aiOutput.textContent = '';
+        clone.querySelector('#ai-guide-status').textContent = '';
+        clone.querySelector('#ai-guide-preview').removeAttribute('open');
+      }
       return clone;
     }
 
@@ -2826,10 +2987,168 @@
       });
     }
 
+    /* ── AI brand guide (section 15) ──
+       Builds Markdown from the current page, so browser edits are included.
+       Token values come from BRAND TOKENS unless the user edited a value in
+       the browser (marked with data-edited). Add data-ai-skip to any element
+       to leave it out of the export. */
+    function aiText(el) {
+      var clone = el.cloneNode(true);
+      clone.querySelectorAll('br').forEach(function(n) { n.replaceWith(' '); });
+      clone.querySelectorAll('div, p').forEach(function(n) { n.prepend(' '); });
+      clone.querySelectorAll('code').forEach(function(n) { n.textContent = '`' + n.textContent + '`'; });
+      clone.querySelectorAll('strong').forEach(function(n) { n.textContent = '**' + n.textContent.trim() + '**'; });
+      return clone.textContent.replace(/\s+/g, ' ').trim();
+    }
+
+    function aiRow(cells) {
+      return '| ' + cells.map(function(c) { return c.replace(/\|/g, '\\|'); }).join(' | ') + ' |';
+    }
+
+    function aiList(list) {
+      return Array.from(list.children).map(function(li, i) {
+        return (list.tagName === 'OL' ? (i + 1) + '. ' : '- ') + aiText(li);
+      }).join('\n');
+    }
+
+    function aiBlocks(node, out) {
+      Array.from(node.children).forEach(function(el) {
+        if (el.matches('h2, svg, input, [data-ai-skip], .swatch-list, .icon-grid, .placeholder-logo, .type-sample, .spacing-visual, .motion-demo')) return;
+        if (el.tagName === 'H3') out.push('### ' + aiText(el));
+        else if (el.tagName === 'H4') out.push('**' + aiText(el) + '**');
+        else if (el.tagName === 'P') out.push(aiText(el));
+        else if (el.tagName === 'BUTTON') out.push('Button: ' + aiText(el));
+        else if (el.tagName === 'LABEL') out.push('Field label: ' + aiText(el));
+        else if (el.tagName === 'UL' || el.tagName === 'OL') out.push(aiList(el));
+        else if (el.tagName === 'TABLE') {
+          var rows = Array.from(el.rows).map(function(r) { return Array.from(r.cells).map(aiText); });
+          out.push([aiRow(rows[0]), aiRow(rows[0].map(function() { return '---'; }))]
+            .concat(rows.slice(1).map(aiRow)).join('\n'));
+        }
+        else aiBlocks(el, out);
+      });
+    }
+
+    /* Name of the token a value label belongs to, or '' */
+    function aiTokenOf(code) {
+      var swatch = code.closest('.swatch');
+      if (swatch) {
+        var match = /swatch-color-([\w-]+)/.exec(swatch.querySelector('.swatch-box').className);
+        return match ? '--color-' + match[1] : '';
+      }
+      var row = code.closest('tr');
+      var name = row && Array.from(row.querySelectorAll('code')).find(function(c) { return /^--/.test(c.textContent.trim()); });
+      return name && name !== code ? name.textContent.trim() : '';
+    }
+
+    function aiTokens() {
+      var rule = Array.from(document.querySelector('style').sheet.cssRules).find(function(r) { return r.selectorText === ':root'; });
+      var edited = {}, usage = {};
+      document.querySelectorAll('code[data-edited]').forEach(function(c) { edited[aiTokenOf(c)] = c.textContent.trim(); });
+      document.querySelectorAll('tr, .spacing-item').forEach(function(row) {
+        var name = Array.from(row.querySelectorAll('code')).find(function(c) { return /^--/.test(c.textContent.trim()); });
+        if (name && !usage[name.textContent.trim()]) usage[name.textContent.trim()] = aiText(row.lastElementChild);
+      });
+      document.querySelectorAll('.swatch').forEach(function(s) {
+        var token = aiTokenOf(s.querySelector('code'));
+        usage[token] = aiText(s.querySelector('strong')) + ': ' + (usage[token] || aiText(s.querySelector('span')));
+      });
+      var rows = Array.from(rule.style).filter(function(n) { return /^--/.test(n); }).map(function(n) {
+        return aiRow(['`' + n + '`', '`' + (edited[n] || rule.style.getPropertyValue(n).trim()) + '`', usage[n] || '']);
+      });
+      return [aiRow(['Token', 'Value', 'Usage']), aiRow(['---', '---', '---'])].concat(rows).join('\n');
+    }
+
+    function aiBrandName() {
+      var p = Array.from(document.querySelectorAll('header p')).find(function(el) { return /^\s*Brand:/.test(el.textContent); });
+      return p ? p.textContent.replace(/^\s*Brand:\s*/, '').trim() : document.querySelector('h1').textContent.trim();
+    }
+
+    function buildAiPrompt() {
+      return ['You are creating work for the brand ' + aiBrandName() + '. Follow these brand rules.',
+        aiText(document.getElementById('ai-brief')),
+        'Always:\n' + aiList(document.getElementById('ai-always')),
+        'Never:\n' + aiList(document.getElementById('ai-never'))].join('\n\n') + '\n';
+    }
+
+    function buildAiGuide() {
+      var out = ['# ' + aiBrandName() + ': AI brand guide',
+        'Follow this guide when you write, design, illustrate, or build for this brand. If rules conflict, the AI rules come first, then accessibility, then the rest. Use token values exactly. If the guide does not cover something, say so and ask.'];
+      function add(id, title) {
+        var section = document.getElementById(id);
+        if (!section) return;
+        out.push('## ' + (title || section.querySelector('h2').textContent.replace(/^\d+\.\s*/, '')));
+        aiBlocks(section, out);
+      }
+      add('ai-guide', 'AI rules');
+      add('brand-foundation');
+      add('voice');
+      out.push('## Design tokens', aiTokens());
+      ['logo', 'typography', 'iconography', 'motion', 'imagery', 'layout'].forEach(function(id) { add(id); });
+      out.push('## UI component IDs', Array.from(document.querySelectorAll('#components .spec')).map(function(spec) {
+        var target = spec.querySelector('[id]');
+        return target ? '`' + target.id + '`' : '';
+      }).filter(Boolean).join(', '));
+      ['patterns', 'content-examples', 'accessibility'].forEach(function(id) { add(id); });
+      return out.join('\n\n') + '\n';
+    }
+
+    function aiStatus(message, text) {
+      var left = (text.match(/Replace with|YYYY-MM-DD|Principle \d:/g) || []).length;
+      document.getElementById('ai-guide-status').textContent = message +
+        (left ? ' It still contains ' + left + ' unfilled placeholder' + (left === 1 ? '' : 's') + '.' : '');
+    }
+
+    function aiCopy(text, label) {
+      function done() { aiStatus(label + ' copied.', text); }
+      function fallback() {
+        var area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        var ok = document.execCommand('copy');
+        area.remove();
+        if (ok) done(); else aiStatus('Copy was blocked. Download the guide instead.', '');
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    }
+
+    function copyAiPrompt() { aiCopy(buildAiPrompt(), 'Short prompt'); }
+    function copyAiGuide()  { aiCopy(buildAiGuide(), 'Full guide'); }
+
+    function downloadAiGuide() {
+      var text = buildAiGuide();
+      var slug = aiBrandName().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'brand';
+      triggerDownload(text, slug + '-ai-guide.md', 'text/markdown');
+      aiStatus('Full guide downloaded.', text);
+    }
+
+    function initAiGuide() {
+      var preview = document.getElementById('ai-guide-preview');
+      function render() {
+        if (preview.open) document.getElementById('ai-guide-output').textContent = buildAiGuide();
+      }
+      preview.addEventListener('toggle', render);
+      document.addEventListener('input', function(e) {
+        var code = e.target.closest && e.target.closest('code.editable');
+        var token = code && aiTokenOf(code);
+        if (token) {
+          /* The latest edit to a token wins. */
+          document.querySelectorAll('code[data-edited]').forEach(function(c) {
+            if (aiTokenOf(c) === token) c.removeAttribute('data-edited');
+          });
+          code.setAttribute('data-edited', 'true');
+        }
+        render();
+      });
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
       initFromTokens();
       initSpecChips();
       initTabs();
+      initAiGuide();
     });
   </script>
 </body>

@@ -8,6 +8,7 @@ A self-contained, single-file HTML template for creating a brand design system d
 |------|-----------|
 | `brand_design_system_template.html` | The brand-neutral template. Placeholder copy, neutral tokens, and a labeled UI component gallery styled with system colors so it inherits whatever tokens you set. |
 | `examples/machinations.html` | A fully worked example: the template filled in for **Machinations**, a fictional strategy board game (pastoral Ghibli-style palette, Cinzel/Nunito type, in-character copy). Shows what every section — including the component gallery — looks like after an AI applies a real brand. Component IDs are identical to the template's, demonstrating the "content changes, IDs don't" rule. |
+| `examples/machinations-ai-guide.md` | The Markdown guide exported from section 15 of the Machinations example. This is what you hand to an AI tool. |
 
 ## Intended workflow
 
@@ -67,6 +68,8 @@ Replace all placeholder text throughout the document. Common patterns to search 
 
 Leave all HTML structure, class names, and `id` attributes unchanged.
 
+Fill in section 15 last. Distill it from sections 1–14 as direct, checkable rules, without adding new brand facts.
+
 ### Step 3 — Apply visual style *(optional, separate pass)*
 The default CSS uses plain browser appearance by design. To make the document look like the brand, replace the CSS below the BRAND TOKENS block with brand CSS that uses the token variables from Step 1.
 
@@ -88,6 +91,18 @@ The default CSS uses plain browser appearance by design. To make the document lo
 | 12 | Content examples | Hero, product screen, email, social, push notifications |
 | 13 | Accessibility | WCAG baseline, core requirements, testing checklist |
 | 14 | Governance | Decision ownership, change process, change log |
+| 15 | AI brand guide | Brand brief, always/never rules, prompt starters, on-brand and off-brand examples, AI permissions, delivery checklist |
+
+## Giving the brand to an AI (section 15)
+
+Section 15 tells AI tools how to *apply* the finished brand. (The guide in the HTML comment is different: it tells an AI how to *fill in* this file.) It has two outputs:
+
+| Output | Contents | Where to use it |
+|--------|----------|-----------------|
+| Short prompt | Brand brief plus the always and never rules | A chat message or custom-instructions field |
+| Full guide (`.md`) | The AI rules plus the brand's foundation, voice, tokens, visual rules, component IDs, patterns, examples, and accessibility | An AI project's files, or `BRAND.md` in a code repository, referenced from `CLAUDE.md` or `AGENTS.md` |
+
+Both are built from the page as it currently stands, so export again after the brand changes. Color and shadow values edited in the browser are included. Type, spacing, and motion values come from the BRAND TOKENS block, so change them there. The page warns you if the export still has unfilled placeholders. Add `data-ai-skip` to any element you want left out.
 
 ## Browser features
 
@@ -95,6 +110,7 @@ The default CSS uses plain browser appearance by design. To make the document lo
 |----------------|-------------|
 | Download (editable) | Saves all edits with the editing interface preserved |
 | Download (read-only) | Saves a clean version with the toolbar and edit hints removed — suitable for sharing |
+| Download AI guide (.md) | Saves the brand as a Markdown guide for AI tools |
 | Print / Save as PDF | Opens the browser print dialog |
 | Show/hide edit hints | Toggles the instructional note at the top |
 | Show/hide element IDs | Toggles the dark ID chips over every gallery component |
